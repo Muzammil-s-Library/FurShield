@@ -1,0 +1,172 @@
+﻿@model Pet
+@{
+    Layout = "_Layout2";
+    ViewData["Title"] = "Pet Details";
+}
+
+<style>
+    :root {
+        --primary-color: #d93710;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+    .badge-subtle {
+        font-weight: 500;
+        padding: 0.4em 0.6em;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        background-color: var(--primary-color);
+        color: #fff;
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+        .badge-subtle:hover {
+            transform: scale(1.05);
+            background-color: #b42c0c;
+        }
+
+    .pet-header h4 {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .pet-header p strong {
+        color: var(--primary-color);
+    }
+
+    .gallery-img {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+    .btn-primary,
+    .btn-danger,
+    .btn-success {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: #fff !important;
+    }
+
+        .btn-primary:hover,
+        .btn-danger:hover,
+        .btn-success:hover {
+            background-color: #b42c0c !important;
+            border-color: #b42c0c !important;
+        }
+</style>
+
+<div class="container-fluid mt-5">
+    <div class="row">
+        <div class="col-xl-8 col-xxl-9">
+            <div class="card card-h-100 shadow-sm">
+                <div class="card-body pet-header">
+                    <div class="d-flex flex-wrap gap-4 mb-5 position-relative">
+                        <!-- Pet Image -->
+                        <img src="@Model.ImageUrl" alt="@Model.Name"
+                             class="rounded-circle size-36 flex-shrink-0 border border-3"
+                             style="border-color: var(--primary-color) !important;" />
+
+                        <!-- Pet Info -->
+                        <div class="flex-grow-1 mt-1">
+                            <h4>@Model.Name</h4>
+                            <div class="d-flex flex-wrap gap-3 mb-2">
+                                <p class="text-muted d-flex align-items-center">
+                                    <i data-lucide="paw" class="size-4 me-1"></i>
+                                    <span>Species: @Model.Species</span>
+                                </p>
+                                <p class="text-muted d-flex align-items-center">
+                                    <i data-lucide="dna" class="size-4 me-1"></i>
+                                    <span>Breed: @Model.Breed</span>
+                                </p>
+                                <p class="text-muted d-flex align-items-center">
+                                    <i data-lucide="calendar" class="size-4 me-1"></i>
+                                    <span>Age: @Model.Age</span>
+                                </p>
+                            </div>
+                            <p class="mb-2 text-muted d-flex align-items-center">
+                                <i data-lucide="file-text" class="size-4 me-1"></i>
+                                <span>@Model.MedicalHistory</span>
+                            </p>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <a asp-controller="PetDocuments" asp-action="Index" asp-route-petId="@Model.PetId"
+                                   class="badge-subtle">Health Docs</a>
+                                <a asp-controller="PetInsurances" asp-action="Index" asp-route-petId="@Model.PetId"
+                                   class="badge-subtle">Insurance</a>
+                                <a asp-controller="HealthRecords" asp-action="Index" asp-route-id="@Model.PetId"
+                                   class="badge-subtle">Health History</a>
+                                <a asp-controller="PetAppointments" asp-action="Index" asp-route-id="@Model.PetId"
+                                   class="badge-subtle">Appointments</a>
+                                <a class="badge-subtle" asp-area="Site" asp-controller="HealthRecords" asp-action="Treatments" asp-route-petid="@Model.PetId">
+                                 
+                                    Treatments
+                                </a>
+                             
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="mt-4 d-flex gap-3">
+                                <a asp-action="Edit" asp-route-id="@Model.PetId" class="btn btn-sm btn-primary">Update</a>
+                                <form asp-action="Delete" asp-route-id="@Model.PetId" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pet Gallery -->
+                    <h6 class="mb-3">Pet Gallery</h6>
+                    <div class="row g-4">
+                        @if (Model.PetImages != null && Model.PetImages.Any())
+                        {
+                            foreach (var img in Model.PetImages)
+                            {
+                                <div class="col-md-4 col-lg-3">
+                                    <div class="position-relative overflow-hidden rounded-3 shadow-sm">
+                                        <img src="@img.ImageUrl" alt="Pet Image" class="gallery-img w-100" />
+                                        <form asp-action="DeleteImage" asp-route-id="@img.PetImageId" method="post"
+                                              class="position-absolute top-2 end-2">
+                                            <button type="submit" class="btn btn-sm btn-danger">X</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted">No additional images yet.</p>
+                        }
+                    </div>
+
+                    <!-- Upload More -->
+                    <hr class="my-4" />
+                    <h6 class="mb-3">Add More Images</h6>
+                    <form asp-action="UploadImages" asp-route-petId="@Model.PetId" method="post" enctype="multipart/form-data">
+                        <input type="file" name="files" multiple class="form-control mb-3" />
+                        <button type="submit" class="btn btn-success">Upload</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

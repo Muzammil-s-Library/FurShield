@@ -1,0 +1,35 @@
+﻿@model FurShield.Models.TreatmentHistory
+
+@{
+    ViewData["Title"] = "Treatment Details";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-center text-primary">Treatment Details</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">@Model.TreatmentName</h4>
+            <p class="card-text">
+                <strong>Date:</strong> @Model.TreatmentDate.ToString("yyyy-MM-dd") <br />
+
+                <strong>Veterinarian:</strong> @(Model.Veterinarian?.FullName ?? Model.VetName) <br />
+
+            </p>
+
+            <hr />
+
+            <p><strong>Symptoms:</strong> @Model.Symptoms</p>
+            <p><strong>Diagnosis:</strong> @Model.Diagnosis</p>
+            <p><strong>Medication:</strong> @(string.IsNullOrEmpty(Model.PrescribedMedication) ? "N/A" : Model.PrescribedMedication)</p>
+            <p><strong>Follow-Up Actions:</strong> @(string.IsNullOrEmpty(Model.FollowUpActions) ? "N/A" : Model.FollowUpActions)</p>
+            @* <p><strong>Lab Results:</strong> @(string.IsNullOrEmpty(Model.LabResults) ? "N/A" : Model.LabResults)</p> *@
+            <p><strong>Notes:</strong> @(string.IsNullOrEmpty(Model.Notes) ? "N/A" : Model.Notes)</p>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Index" asp-route-id="@Model.PetId" class="btn btn-secondary">⬅ Back to Pet Records</a>
+
+    </div>
+</div>

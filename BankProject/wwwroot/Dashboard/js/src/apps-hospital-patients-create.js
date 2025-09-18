@@ -1,0 +1,1 @@
+import"../../admin.bundle-DI9_jvUJ.js";/* empty css                               */import"../../main-Cyta4iCA.js";VirtualSelect.init({ele:"#genderSelect",options:[{label:"Male",value:"Male"},{label:"Female",value:"Female"},{label:"Others",value:"Others"}]});

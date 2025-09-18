@@ -1,0 +1,85 @@
+@model FurShield.Models.TreatmentHistory
+@{
+    Layout = "_LayoutVet";
+}
+
+<div class="container my-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="card-title mb-4" style="color:#d93710;">
+                <i class="fa-solid fa-notes-medical me-2"></i> Edit Treatment for <strong>@ViewBag.Pet.Name</strong>
+            </h3>
+
+            <!-- Pet Info -->
+            <div class="mb-4">
+                <h6 class="fw-bold" style="color:#d93710;">Pet Information</h6>
+                <p class="mb-1"><strong>Name:</strong> @ViewBag.Pet.Name</p>
+                <p class="mb-1"><strong>Species:</strong> @ViewBag.Pet.Species</p>
+                <p class="mb-1"><strong>Breed:</strong> @ViewBag.Pet.Breed</p>
+                <p class="mb-0"><strong>Owner:</strong> @ViewBag.Pet.User.FullName</p>
+            </div>
+
+            <!-- Form Start -->
+            <form asp-action="EditTreatment" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="PetId" />
+                <input type="hidden" asp-for="VeterinarianId" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TreatmentDate" class="form-label fw-semibold"></label>
+                        <input asp-for="TreatmentDate" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="TreatmentDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TreatmentName" class="form-label fw-semibold"></label>
+                    <input asp-for="TreatmentName" type="text" class="form-control" />
+                    <span asp-validation-for="TreatmentName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Symptoms" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Symptoms" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Symptoms" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Diagnosis" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Diagnosis" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Diagnosis" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PrescribedMedication" class="form-label fw-semibold"></label>
+                    <textarea asp-for="PrescribedMedication" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="PrescribedMedication" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FollowUpActions" class="form-label fw-semibold"></label>
+                    <textarea asp-for="FollowUpActions" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="FollowUpActions" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Notes" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn text-white" style="background:#d93710;">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Update Treatment
+                    </button>
+                    <a asp-action="TreatmentHistory" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-xmark me-1"></i> Cancel
+                    </a>
+                </div>
+            </form>
+            <!-- Form End -->
+        </div>
+    </div>
+</div>

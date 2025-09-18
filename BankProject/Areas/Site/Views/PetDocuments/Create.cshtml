@@ -1,0 +1,83 @@
+﻿@model FurShield.Models.PetDocument
+@{
+    ViewBag.Title = "Add New Document";
+    Layout = "_Layout2";
+}
+
+<div class="container mt-5">
+    <h2 class="text-theme">Add New Document</h2>
+
+    <form asp-action="Create" enctype="multipart/form-data" method="post">
+        <input type="hidden" name="petId" value="@ViewBag.PetId" />
+
+        <!-- Document Name -->
+        <div class="mb-3">
+            <label for="documentName" class="form-label">Document Name</label>
+            <input type="text" id="documentName" name="documentName"
+                   class="form-control"
+                   required
+                   pattern="^[A-Za-z0-9\s]{3,50}$"
+                   maxlength="50"
+                   title="Only letters, numbers and spaces allowed (3–50 characters)" />
+        </div>
+
+        <!-- Document Type -->
+        <div class="mb-3">
+            <label for="documentType" class="form-label">Document Type</label>
+            <input type="text" id="documentType" name="documentType"
+                   class="form-control"
+                   required
+                   pattern="^[A-Za-z\s]{3,30}$"
+                   maxlength="30"
+                   title="Only letters and spaces allowed (3–30 characters)" />
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-3">
+            <label for="file" class="form-label">Select File</label>
+            <input type="file" id="file" name="file"
+                   class="form-control"
+                   required
+                   accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                   title="Allowed formats: PDF, JPG, PNG, DOC, DOCX" />
+        </div>
+
+        <button type="submit" class="btn btn-theme">Save</button>
+        <a asp-action="Index" asp-route-petId="@ViewBag.PetId" class="btn btn-outline-theme">Cancel</a>
+    </form>
+</div>
+
+<style>
+    :root {
+        --theme-color: #d93710;
+    }
+
+    .text-theme {
+        color: var(--theme-color) !important;
+    }
+
+    .btn-theme {
+        background-color: var(--theme-color) !important;
+        border-color: var(--theme-color) !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b42d0d !important;
+            border-color: #b42d0d !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid var(--theme-color) !important;
+        color: var(--theme-color) !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: var(--theme-color) !important;
+            color: #fff !important;
+        }
+</style>

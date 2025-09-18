@@ -1,0 +1,269 @@
+﻿@model FurShield.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout2";
+    <!-- use your dashboard layout -->
+}
+
+<style>
+    /* Custom Theme */
+    :root {
+        --primary-color: #d93710;
+        --secondary-color: #6c757d;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+    .card-header {
+        font-weight: 600;
+        border-radius: 12px 12px 0 0 !important;
+    }
+
+    .dashboard-heading {
+        color: var(--primary-color);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .card-title {
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--card-shadow);
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="dashboard-heading">🐾 My Pet Dashboard</h2>
+
+    <div class="row">
+        <!-- Total Pets -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Total Pets</h5>
+                    <h2 class="stat-number">@Model.TotalPets</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointments -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Appointments</h5>
+                    <h2 class="stat-number">@Model.TotalAppointments</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vaccinations -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Vaccinations</h5>
+                    <h2 class="stat-number">@Model.TotalVaccinations</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insurance -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Insurance</h5>
+                    <h2 class="stat-number">@Model.TotalInsurance</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Documents</h5>
+                    <h2 class="stat-number">@Model.TotalDocuments</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Records -->
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Health Records</h5>
+                    <h2 class="stat-number">@Model.TotalHealthRecords</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upcoming & Vaccinations -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Upcoming Appointments
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.UpcomingAppointments.Any())
+                {
+                    foreach (var appt in Model.UpcomingAppointments)
+                    {
+                        <li class="list-group-item">
+                            <strong>@appt.Pet.Name</strong> with @appt.Veterinarian?.UserName
+                            on @appt.AppointmentDate.ToShortDateString() at @appt.AppointmentTime
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No upcoming appointments.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Recent Vaccinations
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.RecentVaccinations.Any())
+                {
+                    foreach (var vac in Model.RecentVaccinations)
+                    {
+                        <li class="list-group-item">
+                            <strong>@vac.Pet.Name</strong> - @vac.VaccineName
+                            (Given: @vac.DateGiven.ToShortDateString())
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No recent vaccinations.</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Insurance & Illnesses -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Active Insurances
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.ActiveInsurances.Any())
+                {
+                    foreach (var ins in Model.ActiveInsurances)
+                    {
+                        <li class="list-group-item">
+                            <strong>@ins.Pet.Name</strong> - @ins.Provider
+                            (Expires: @ins.ExpiryDate.ToShortDateString())
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No active insurance policies.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Recent Illnesses
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.RecentIllnesses.Any())
+                {
+                    foreach (var ill in Model.RecentIllnesses)
+                    {
+                        <li class="list-group-item">
+                            <strong>@ill.Pet.Name</strong> - @ill.IllnessName
+                            (Diagnosed: @ill.DiagnosedOn.ToShortDateString())
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No recent illnesses.</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Treatments & Documents -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Recent Treatments
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.RecentTreatments.Any())
+                {
+                    foreach (var treat in Model.RecentTreatments)
+                    {
+                        <li class="list-group-item">
+                            <strong>@treat.Pet.Name</strong> - @treat.TreatmentName
+                            (Date: @treat.TreatmentDate.ToShortDateString())
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No recent treatments.</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header" style="background-color: var(--primary-color); color: white;">
+                Recent Documents
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (Model.RecentDocuments.Any())
+                {
+                    foreach (var doc in Model.RecentDocuments)
+                    {
+                        <li class="list-group-item">
+                            <strong>@doc.Pet.Name</strong> - @doc.DocumentName
+                            (Uploaded: @doc.UploadDate.ToShortDateString())
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="list-group-item text-muted">No documents uploaded recently.</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

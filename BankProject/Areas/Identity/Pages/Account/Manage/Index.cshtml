@@ -1,0 +1,207 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<div class="container py-5">
+
+
+    <form id="profile-form" method="post" enctype="multipart/form-data" class="row g-4">
+        <!-- Profile Image Upload with Preview -->
+        <div class="col-md-9 text-center">
+            <label class="fw-semibold d-block mb-2">Profile Image</label>
+            <div class="position-relative d-inline-block">
+                <!-- Image Preview -->
+                <img id="vetProfileImagePreview"
+                     src="~/images/profiles/@(Model.Input?.ProfileImagePath ?? "default.png")"
+                     class="rounded-circle shadow-sm border border-2 border-light"
+                     width="120" height="120"
+                     style="cursor:pointer; object-fit:cover;"
+                     onclick="document.getElementById('VetProfileImageInput').click();" />
+
+                <!-- File Input inside the form -->
+                <input type="file" id="VetProfileImageInput" name="ProfileImage" accept="image/*"
+                       class="d-none" onchange="previewVetProfileImage(this)" />
+            </div>
+            <p class="text-muted small mt-2">Click image to upload</p>
+        </div>
+        
+        <!-- Account Info -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-gradient fw-semibold rounded-top-4 text-white"
+                     style="background:linear-gradient(135deg,#4e73df,#224abe);">
+                    <i class="bi bi-person-circle me-2"></i> Account Info
+                </div>
+                <div class="card-body">
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Username" class="form-control border-0 shadow-sm bg-light" readonly />
+                        <label asp-for="Input.Username"></label>
+                    </div>
+                    <div class="form-floating">
+                        <input asp-for="Input.PhoneNumber" class="form-control border-0 shadow-sm" />
+                        <label asp-for="Input.PhoneNumber"></label>
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-gradient fw-semibold rounded-top-4 text-white"
+                     style="background:linear-gradient(135deg,#1cc88a,#0d9e67);">
+                    <i class="bi bi-card-text me-2"></i> Profile Info
+                </div>
+                <div class="card-body">
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.FullName" class="form-control border-0 shadow-sm" />
+                        <label asp-for="Input.FullName"></label>
+                        <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="form-floating">
+                        <input asp-for="Input.Address" class="form-control border-0 shadow-sm" />
+                        <label asp-for="Input.Address"></label>
+                        <span asp-validation-for="Input.Address" readonly class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vet Info -->
+        @if (User.IsInRole("Veterinarian"))
+        {
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-gradient fw-semibold text-white rounded-top-4"
+                         style="background:linear-gradient(135deg,#36b9cc,#258fa0);">
+                        <i class="bi bi-heart-pulse me-2"></i> Veterinarian Info
+                    </div>
+                    <div class="card-body row g-3">
+                        <!-- Specialization with Dropdown + Custom Input -->
+                        <div class="col-md-4">
+                            <label class="fw-semibold">Specialization</label>
+                            <select id="specializationSelect" class="form-select shadow-sm border-0"
+                                    onchange="toggleCustomSpecialization(this)">
+                                <option value="">-- Select Specialization --</option>
+                                <option>General Veterinary Medicine</option>
+                                <option>Surgery</option>
+                                <option>Dermatology</option>
+                                <option>Cardiology</option>
+                                <option>Neurology</option>
+                                <option>Other</option>
+                            </select>
+
+                            <!-- Custom Specialization Input -->
+                            <input asp-for="Input.Specialization" id="customSpecialization"
+                                   class="form-control border-0 shadow-sm mt-2 d-none"
+                                   placeholder="Enter specialization" />
+                            <span asp-validation-for="Input.Specialization" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4 form-floating">
+                            <input asp-for="Input.ExperienceYears" type="number"
+                                   class="form-control border-0 shadow-sm" />
+                            <label asp-for="Input.ExperienceYears"></label>
+                        </div>
+
+                        <div class="col-md-6 form-floating">
+                            <select asp-for="Input.AvailabilityStatus" class="form-select shadow-sm border-0">
+                                <option value="">-- Select Availability --</option>
+                                <option>Available</option>
+                                <option>Unavailable</option>
+                                <option>Busy</option>
+                            </select>
+                            <label asp-for="Input.AvailabilityStatus"></label>
+                        </div>
+
+                        <!-- Time Slots -->
+                        <div class="col-12 mt-3">
+                            <h6 class="fw-bold text-secondary">Availability Slots</h6>
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <label class="fw-semibold">Morning</label>
+                                    <input asp-for="Input.MorningFrom" type="time"
+                                           class="form-control border-0 shadow-sm mb-2" />
+                                    <input asp-for="Input.MorningTo" type="time"
+                                           class="form-control border-0 shadow-sm" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="fw-semibold">Afternoon</label>
+                                    <input asp-for="Input.AfternoonFrom" type="time"
+                                           class="form-control border-0 shadow-sm mb-2" />
+                                    <input asp-for="Input.AfternoonTo" type="time"
+                                           class="form-control border-0 shadow-sm" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="fw-semibold">Evening</label>
+                                    <input asp-for="Input.EveningFrom" type="time"
+                                           class="form-control border-0 shadow-sm mb-2" />
+                                    <input asp-for="Input.EveningTo" type="time"
+                                           class="form-control border-0 shadow-sm" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Shelter Info -->
+        @if (User.IsInRole("Shelter"))
+        {
+            <div class="col-12">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-gradient fw-semibold text-white rounded-top-4"
+                         style="background:linear-gradient(135deg,#f6c23e,#c69515);">
+                        <i class="bi bi-house-heart-fill me-2"></i> Shelter Info
+                    </div>
+                    <div class="card-body row g-3">
+                        <div class="col-md-6 form-floating">
+                            <input asp-for="Input.ShelterName" class="form-control border-0 shadow-sm" />
+                            <label asp-for="Input.ShelterName"></label>
+                        </div>
+                        <div class="col-md-6 form-floating">
+                            <input asp-for="Input.ContactPersonName" class="form-control border-0 shadow-sm" />
+                            <label asp-for="Input.ContactPersonName"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Save Button -->
+        <div class="col-12 text-end">
+            <button id="update-profile-button" type="submit"
+                    class="btn btn-lg px-5 py-2 abc shadow-sm fw-semibold text-white rounded-pill">
+                <i class="bi bi-save me-2"></i> Save Changes
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function previewProfileImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById("profileImagePreview").src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function toggleCustomSpecialization(select) {
+        const customInput = document.getElementById("customSpecialization");
+        if (select.value === "Other") {
+            customInput.classList.remove("d-none");
+            customInput.focus();
+        } else {
+            customInput.classList.add("d-none");
+            customInput.value = select.value;
+        }
+    }
+</script>

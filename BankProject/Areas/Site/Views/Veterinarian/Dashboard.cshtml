@@ -1,0 +1,247 @@
+@{
+    ViewData["Title"] = "Veterinarian Dashboard";
+    Layout = "_LayoutVet";
+}
+
+<style>
+    /* Brand theme color */
+    .theme-bg {
+        background-color: #d93710 !important;
+        color: #fff !important;
+    }
+
+    .theme-text {
+        color: #d93710 !important;
+    }
+
+    .theme-outline {
+        border: 1px solid #d93710 !important;
+        color: #d93710 !important;
+        background: transparent;
+    }
+
+        .theme-outline:hover {
+            background-color: #d93710 !important;
+            color: #fff !important;
+        }
+
+    .theme-gradient {
+        background: linear-gradient(135deg, #d93710, #b62f0c);
+        color: #fff;
+    }
+
+    /* Card avatar circles */
+    .avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+    }
+
+    /* Buttons */
+    .btn.abc {
+        background-color: #d93710;
+        color: #fff;
+    }
+
+        .btn.abc:hover {
+            background-color: #b62f0c;
+            color: #fff;
+        }
+
+    .btn.def {
+        border: 1px solid #d93710;
+        color: #d93710;
+        background: #fff;
+    }
+
+        .btn.def:hover {
+            background-color: #d93710;
+            color: #fff;
+        }
+
+    /* Links in footer */
+    .link-custom-primary {
+        color: #d93710 !important;
+    }
+
+        .link-custom-primary:hover {
+            text-decoration: underline;
+            color: #b62f0c !important;
+        }
+</style>
+
+<div class="container-fluid">
+
+    <div class="gap-2 page-heading mb-3 flex-column flex-md-row">
+        <h6 class="flex-grow-1 mb-0 theme-text">List View</h6>
+        <ul class="breadcrumb flex-shrink-0 mb-0">
+            <li class="breadcrumb-item"><a href="#!" class="theme-text">Appointments</a></li>
+            <li class="breadcrumb-item active">List View</li>
+        </ul>
+    </div>
+
+    <div class="row">
+        <!-- Today -->
+        <div class="col-12 col-md-6 col-xxl-3">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="d-flex align-items-center gap-3 card-body">
+                    <div class="avatar theme-gradient size-12 p-2">
+                        <i data-lucide="calendar-plus-2" class="size-6"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-1 text-muted">Today Appointment</p>
+                        <h6>@ViewBag.TodayCount</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New -->
+        <div class="col-12 col-md-6 col-xxl-3">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="d-flex align-items-center gap-3 card-body">
+                    <div class="avatar theme-bg size-12 p-2">
+                        <i data-lucide="calendar-plus" class="size-6"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-1 text-muted">New Appointment</p>
+                        <h6>@ViewBag.NewCount</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cancel -->
+        <div class="col-12 col-md-6 col-xxl-3">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="d-flex align-items-center gap-3 card-body">
+                    <div class="avatar theme-outline size-12 p-2">
+                        <i data-lucide="calendar-x-2" class="size-6"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-1 text-muted">Cancel Appointment</p>
+                        <h6>@ViewBag.CancelCount</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="col-12 col-md-6 col-xxl-3">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="d-flex align-items-center gap-3 card-body">
+                    <div class="avatar theme-gradient size-12 p-2">
+                        <i data-lucide="calendar-days" class="size-6"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-1 text-muted">Total Appointment</p>
+                        <h6>@ViewBag.TotalCount</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today Appointments List -->
+    <div class="d-flex mb-5 align-items-center">
+        <h6 class="flex-grow-1 mb-0 theme-text">Today Appointments</h6>
+    </div>
+    <div class="row">
+        @foreach (var appt in ViewBag.TodayAppointments)
+        {
+            <div class="col-md-6 col-xxl-3">
+                <div class="card shadow-sm rounded-3 border-0">
+                    <div class="card-body">
+                        <div class="mt-4">
+                            <h6 class="mb-1">
+                                <a href="#!" class="theme-text fw-semibold">@appt.Pet.User.FullName</a>
+                            </h6>
+                            <p class="text-muted">@appt.Reason</p>
+                        </div>
+                        <div class="mt-5 d-flex">
+                            <p class="flex-grow-1 text-muted">
+                                <i class="ri-calendar-event-line theme-text"></i>
+                                <span>@appt.AppointmentDate:dd, ddd</span>
+                            </p>
+                            <p class="text-muted">
+                                <i class="ri-time-line theme-text"></i>
+                                <span>@appt.AppointmentDate:hh\\:mm tt</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Footer -->
+    <div class="main-footer mt-5">
+        <div class="w-100">
+            <div class="row align-items-center">
+                <div class="col-lg-6 d-none d-lg-block">
+                    <ul class="d-flex align-items-center mb-0 list-unstyled gap-4">
+                        <li><a href="#!" class="fw-medium link link-custom-primary">About</a></li>
+                        <li><a href="#!" class="fw-medium link link-custom-primary">Support</a></li>
+                        <li><a href="#!" class="fw-medium link link-custom-primary">Purchase Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 text-muted text-center text-lg-end">
+                    <div>
+                        &copy; <span id="currentYearFooter"></span> Domiex. Crafted by
+                        <a href="#!" class="fw-semibold text-reset">SRBThemes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Section -->
+    <div class="card p-3 shadow-sm mt-4 border-0 rounded-3">
+        <h5 class="mb-2 theme-text">My Rating</h5>
+
+        @if (ViewBag.TotalReviews > 0)
+        {
+            <p>
+                Average: @String.Format("{0:0.0}", ViewBag.AvgRating) / 5
+                <br />
+                <span>
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Math.Floor((double)ViewBag.AvgRating))
+                        {
+                            <i class="fas fa-star text-warning"></i>
+                        }
+                        else if (i - ViewBag.AvgRating < 1)
+                        {
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                        }
+                        else
+                        {
+                            <i class="far fa-star text-warning"></i>
+                        }
+                    }
+                </span>
+                <small>(@ViewBag.TotalReviews reviews)</small>
+            </p>
+        }
+        else
+        {
+            <p class="text-muted">No reviews yet</p>
+        }
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4 d-flex gap-3">
+        <a asp-action="AllReviews" asp-controller="DoctorReview" class="btn abc">
+            <i class="fas fa-comments"></i> View All Reviews
+        </a>
+        <a asp-action="Appointments" asp-controller="Veterinarian" class="btn def">
+            <i class="fas fa-user-cog"></i> Appointments
+        </a>
+        <a asp-action="TreatmentHistory" asp-controller="Veterinarian" class="btn def">
+            <i class="fas fa-user-cog"></i> Treatment History
+        </a>
+    </div>
+
+</div>

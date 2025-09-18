@@ -1,0 +1,51 @@
+﻿@model IEnumerable<FurShield.Models.DoctorReview>
+
+@{
+    ViewData["Title"] = "My Reviews";
+    Layout = "_LayoutVet"; // same layout as dashboard
+}
+
+<div class="container-fluid">
+    <h4 class="mb-4">My Reviews</h4>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var review in Model)
+            {
+                <div class="col-md-6 col-xxl-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <h6 class="mb-0">@review.ReviewerName</h6>
+                                <small class="text-muted">@review.CreatedAt.ToString("MMM dd, yyyy")</small>
+                            </div>
+
+                            <div class="mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= review.Rating)
+                                    {
+                                        <i class="fas fa-star text-warning"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="far fa-star text-warning"></i>
+                                    }
+                                }
+                            </div>
+
+                            <p class="text-muted">@review.Comment</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            You don’t have any reviews yet.
+        </div>
+    }
+</div>

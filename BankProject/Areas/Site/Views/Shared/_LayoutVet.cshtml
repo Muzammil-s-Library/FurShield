@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth group" data-layout="modern" data-content-width="default" data-bs-theme="light" data-sidebar-colors="dark" data-sidebar="large" dir="ltr" data-colors="default">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vet Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="~/Website/Images/heading-img.png">
+
+    <link rel="stylesheet" href="~/Dashboard/css/bootstrap.rtl.css">
+    <link rel="stylesheet" href="~/Dashboard/css/admin.css">
+
+    <script type="module" src="~/Dashboard//js//src//index.js"></script>
+    <link href="~/toaster/build/toastr.css" rel="stylesheet" />
+    <link href="~/toaster/build/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+
+    <style>
+        /* Sidebar Background */
+        .main-sidebar {
+            background-color: #d93710 !important;
+        }
+
+            /* Sidebar links text */
+            .main-sidebar .nav-link {
+                color: #fff !important;
+            }
+
+                /* Sidebar links on hover */
+                .main-sidebar .nav-link:hover {
+                    background-color: rgba(255, 255, 255, 0.15) !important;
+                    color: #fff !important;
+                }
+
+                /* Active/selected menu item */
+                .main-sidebar .nav-link.active {
+                    background-color: rgba(0, 0, 0, 0.2) !important;
+                    color: #fff !important;
+                }
+
+            /* Sidebar section titles */
+            .main-sidebar .nav-menu-title {
+                color: #ffe9e2 !important;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+
+        /* Custom red button */
+        .abc {
+            color: white;
+            background-color: #d93710 !important;
+            border-color: #d93710 !important;
+        }
+
+        .def {
+            color: #d93710;
+            border-color: #d93710 !important;
+        }
+            /* Button hover */
+            .abc:hover,
+            .def:hover {
+                color: white !important;
+                background-color: #b32a0d !important; /* slightly darker red for hover */
+                border-color: #b32a0d !important;
+            }
+    </style>
+    Add this in _Layout2,LayoutVet,ShelterLayout
+</head>
+
+<body>
+    <!-- Topbar -->
+    <header class="main-topbar" id="main-topbar">
+        <div class="navbar-brand">
+            <div class="logos">
+                <a href="dashboard.html" aria-label="Topbar Logo">
+
+                    <img src="~/Dashboard//images//main-logo.png" height="24" alt="" class="logo-dark">
+                    <img src="~/Dashboard//images//logo-white.png" height="24" alt="" class="logo-light">
+                </a>
+            </div>
+            <button type="button" id="toggleSidebar" class="sidebar-toggle btn p-0" aria-label="sidebar-toggle">
+                <i data-lucide="panel-right-open" class="size-4"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div id="main-sidebar" class="main-sidebar">
+        <div class="sidebar-wrapper">
+            <a asp-area="Site" asp-controller="Veterinarian" asp-action="Dashboard"  class="navbar-brand">
+                <div class="logo-lg">
+                    <img src="~/images/logo1.png" style="width:176px;height:150px;" alt="logo">
+                </div>
+            </a>
+
+            <div class="navbar-menu px-5" id="navbar-menu-list" data-simplebar>
+                <ul class="list-unstyled p-0 navbar-nav-menu">
+                    <li class="nav-menu-title">Veterinarian</li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Site" asp-controller="Home" asp-action="Index">
+                            <i data-lucide="home"></i>
+                            <span>Website</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"asp-area="Site" asp-controller="Veterinarian" asp-action="Dashboard">
+                            <i data-lucide="activity"></i>
+                            <span>DashBoard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Site" asp-controller="Veterinarian" asp-action="TreatmentHistory">
+                            <i data-lucide="activity"></i>
+                            <span>Treatment History</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Site" asp-controller="Veterinarian" asp-action="Appointments">
+                            <i data-lucide="activity"></i>
+                            <span>Appointments</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Site" asp-controller="DoctorReview" asp-action="AllReviews">
+                            <i data-lucide="activity"></i>
+                            <span>Reviews</span>
+                        </a>
+                    </li>
+
+
+
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                        asp-area="Identity" asp-controller="Account" asp-action="Manage">
+                            <i data-lucide="user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page content wrapper -->
+    <div class="min-vh-100 position-relative">
+        <div class="page-wrapper">
+            @RenderBody()
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('table').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true
+            });
+        });
+    </script>
+</body>
+</html>

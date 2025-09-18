@@ -1,0 +1,147 @@
+﻿@model Pet
+@{
+    Layout = "_Layout2";
+    ViewData["Title"] = "Edit Pet";
+}
+
+<style>
+    :root {
+        --primary-color: #d93710;
+        --secondary-color: #6c757d;
+        --success-color: #28a745;
+        --info-color: #17a2b8;
+        --warning-color: #ffc107;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        font-weight: 600;
+    }
+
+        .btn-primary:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+
+    .img-thumbnail {
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+    }
+</style>
+
+<div class="container-fluid mt-5">
+    <div class="card p-4 shadow-sm">
+        <h4 class="mb-4 text-center" style="color: var(--primary-color); font-weight:700;">Edit Pet Details</h4>
+        <form method="post" asp-controller="Pet" asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input asp-for="PetId" type="hidden" />
+
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control"
+                               placeholder="Enter pet name"
+                               required
+                               pattern="^[A-Za-z\s]{2,50}$"
+                               maxlength="50"
+                               title="Only letters and spaces allowed (2–50 characters)" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Species" class="form-label"></label>
+                        <input asp-for="Species" list="speciesOptions" class="form-control"
+                               placeholder="Select or type species"
+                               required
+                               pattern="^[A-Za-z\s]{2,30}$"
+                               maxlength="30"
+                               title="Only letters and spaces allowed (2–30 characters)" />
+                        <datalist id="speciesOptions">
+                            <option value="Dog"></option>
+                            <option value="Cat"></option>
+                            <option value="Bird"></option>
+                            <option value="Rabbit"></option>
+                            <option value="Fish"></option>
+                            <option value="Horse"></option>
+                            <option value="Other"></option>
+                        </datalist>
+                        <span asp-validation-for="Species" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Breed" class="form-label"></label>
+                        <input asp-for="Breed" class="form-control"
+                               placeholder="Enter breed"
+                               required
+                               pattern="^[A-Za-z\s]{2,30}$"
+                               maxlength="30"
+                               title="Only letters and spaces allowed (2–30 characters)" />
+                        <span asp-validation-for="Breed" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Age" class="form-label"></label>
+                        <input asp-for="Age" type="number"
+                               class="form-control"
+                               placeholder="Enter age in years"
+                               min="0" max="50"
+                               required
+                               title="Age must be between 0 and 50" />
+                        <span asp-validation-for="Age" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ImageUrl" class="form-label"></label>
+                        <input asp-for="ImageUrl" type="file" class="form-control" accept="image/*" />
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="mt-2 text-center">
+                                <p><b>Current Image:</b></p>
+                                <img src="@Model.ImageUrl" height="100" alt="@Model.Name" class="img-thumbnail" />
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MedicalHistory" class="form-label"></label>
+                <textarea asp-for="MedicalHistory" class="form-control"
+                          rows="3"
+                          placeholder="Enter medical history"
+                          maxlength="500"
+                          title="Maximum 500 characters allowed"></textarea>
+                <span asp-validation-for="MedicalHistory" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Update Pet</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<FurShield.Models.Appointment>
+@{
+    ViewBag.Title = "My Appointments";
+    Layout = "_Layout2";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- breadcrumb + heading -->
+    <div class="gap-2 page-heading mb-3 flex-column flex-md-row">
+        <h6 class="flex-grow-1 mb-0">Appointments</h6>
+    </div>
+
+    <!-- table card -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">My Appointments</h6>
+            <a asp-controller="Veterinarians" asp-action="Index" class="btn abc btn-sm">
+                <i data-lucide="plus"></i> Book Appointment
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Pet</th>
+                        <th>Veterinarian</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>@appointment.Pet?.Name</td>
+                            <td>@appointment.Veterinarian?.FullName</td>
+                            <td>@appointment.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                            <td>@appointment.AppointmentTime</td>
+                            <td>@appointment.Reason</td>
+                            <td>
+                                <span class="badge
+                                            @(appointment.IsConfirmed == "Confirmed" ? "bg-success" :
+                                                                                                                  appointment.IsConfirmed == "Pending" ? "bg-warning" : "bg-secondary")">
+                                @appointment.IsConfirmed
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-controller="Appointments" asp-action="Receipt" asp-route-id="@appointment.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                <i data-lucide="eye"></i> View Receipt
+                            </a>
+                        
+                         
+                        </td>
+                    </tr>
+                                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

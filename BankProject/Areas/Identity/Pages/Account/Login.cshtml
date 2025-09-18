@@ -1,0 +1,644 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="~/Website/Images/heading-img.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            color: #6C63FF;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #777;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #2D2B55;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #777;
+            font-size: 18px;
+        }
+
+        .design-options {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .design-btn {
+            padding: 12px 25px;
+            margin: 0 5px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+            .design-btn.active {
+                background: #6C63FF;
+                color: white;
+                box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+            }
+
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            padding: 40px;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            transition: all 0.3s ease;
+        }
+
+        /* Design 1: Clean & Modern */
+
+        /* Design 2: Card-based */
+        .design-2 {
+            display: none;
+        }
+
+            .design-2 .login-card {
+                background-color: transparent;
+                border-radius: 16px;
+                padding: 30px;
+                box-shadow: 5px 5px 15px rgba(26, 25, 25, 0.199);
+                border: 2.5px solid rgba(238, 231, 231, 0.788);
+            }
+
+            .design-2 .card-header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+                .design-2 .card-header h2 {
+                    font-size: 28px;
+                    color: #d93710;
+                    margin-bottom: 10px;
+                }
+
+                .design-2 .card-header p {
+                    color: rgb(255, 128, 100);
+                }
+
+            .design-2 .form-group {
+                margin-bottom: 20px;
+            }
+
+            .design-2 label {
+                display: block;
+                margin-bottom: 2px;
+                font-weight: 600;
+                color: #555;
+                font-size: 15px;
+            }
+
+            .design-2 input {
+                width: 100%;
+                padding: 14px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 16px;
+                transition: all 0.3s;
+            }
+
+                .design-2 input:focus {
+                    border-color: #d93710;
+                    outline: none;
+                    box-shadow: 0 0 0 3px #d93710;
+                }
+
+            .design-2 .remember-forgot {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .design-2 .remember {
+                display: flex;
+                align-items: center;
+            }
+
+                .design-2 .remember input {
+                    width: auto;
+                    margin-right: 8px;
+                }
+
+            .design-2 .forgot-password {
+                color: #d93710;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 14px;
+            }
+
+        .forgot-password:hover {
+            color: #f7643f;
+        }
+
+        .design-2 .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: #d93710;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px whitesmoke;
+        }
+
+            .design-2 .btn-login:hover {
+                background: #f7643f;
+            }
+
+        .design-2 .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fc5329;
+            font-size: 14px;
+        }
+
+            .design-2 .divider::before,
+            .design-2 .divider::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .design-2 .divider span {
+                padding: 0 10px;
+            }
+
+        .design-2 .social-login {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .design-2 .btn-google {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background-color: rgba(250, 207, 197, 0.5);
+            ;
+            color: #555;
+            border: 2px solid #d93710;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .design-2 .btn-google:hover {
+                border-color: #d93710;
+                background-color: rgba(250, 207, 197, 0.5);
+                ;
+            }
+
+            .design-2 .btn-google i {
+                margin-right: 8px;
+                font-size: 16px;
+                color: #DB4437;
+            }
+
+        .design-2 .register-link {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+            .design-2 .register-link a {
+                color: #d93710;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+        .register-link a:hover {
+            color: #f7643f;
+        }
+
+        .error-message {
+            color: rgb(0, 77, 165);
+            font-size: 0.9em;
+            margin-top: 4px;
+            display: block;
+        }
+
+
+        /* Design 3: Split Screen */
+
+        /* Responsive adjustments */
+        @@media (max-width: 900px) {
+            .design-3 .split-container {
+                flex-direction: column;
+            }
+
+            .design-3 .split-left {
+                padding: 30px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .design-1 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .design-2 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .design-3 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .design-options {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .design-btn {
+                margin-bottom: 10px;
+                width: 220px;
+            }
+
+            .login-container {
+                padding: 25px;
+            }
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+        }
+
+
+        .login-container {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+            animation-delay: 0.3s;
+            background-color: transparent;
+            border: 2px solid rgba(238, 231, 231, 0.432);
+        }
+
+        @@keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Button hover and focus */
+        .btn-login {
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .btn-login:hover,
+            .btn-login:focus {
+                background-color: #d93710;
+                box-shadow: 0 6px 14px #e7512c(87, 82, 211, 0.6);
+                outline: none;
+            }
+
+        /* Input focus with glowing border */
+        .design-2 input:focus {
+            border-color: #d93710;
+            outline: none;
+            box-shadow: 0 0 8px #f75d36;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Error message fade-in */
+        .error-message {
+            color: #309afd;
+            font-size: 0.9em;
+            margin-top: 4px;
+            display: block;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            animation-duration: 0.3s;
+            animation-timing-function: ease-in;
+        }
+
+            .error-message.show {
+                animation-name: fadeInError;
+                opacity: 1;
+            }
+
+        @@keyframes fadeInError {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Password toggle icon hover effect */
+        .toggle-password {
+            color: #d93710;
+            transition: color 0.3s ease;
+        }
+
+            .toggle-password:hover {
+                color: #f5f1f0;
+            }
+
+        /* Smooth cursor change for toggle */
+        .toggle-password {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Add subtle shadow to input fields */
+        .design-2 input {
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+            .design-2 input:focus {
+                box-shadow: 0 0 8px #d93710;
+            }
+
+
+        /* Video */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(1.5px);
+        }
+
+
+
+        /* Make the video cover the entire body */
+        #background-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /* Input type */
+
+
+        input[type="text"],
+        input[type="password"] {
+            background-color: rgba(250, 207, 197, 0.5) !important;
+            border-style: none !important;
+        }
+
+
+        @@keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    @if (TempData.Peek("success") != null)
+    {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+        <script>
+            toastr.success('@TempData.Peek("success")');
+        </script>
+    }
+    @if (TempData.Peek("error") != null)
+    {
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+        <script>
+            toastr.error('@TempData.Peek("error")');
+        </script>
+    }
+
+
+    <div class="video-background">
+        <video autoplay muted loop id="background-video">
+            <source src="~/Videos/video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="container">
+        <div class="login-container design-2">
+            <div class="login-card">
+                <div class="card-header">
+                    <h2>Welcome Back!</h2>
+                    <p>Sign in to access your account</p>
+                </div>
+
+
+                <form id="loginForm" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label asp-for="Input.Email">Email or Username</label>
+                        <input asp-for="Input.Email"
+                               type="text"
+                               id="email2"
+                               class="form-control"
+                               placeholder="Enter your email address"
+                               required />
+                        <span asp-validation-for="Input.Email" class="error-message" id="email2-error"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label asp-for="Input.Password">Password</label>
+                        <div class="password-container">
+                            <input asp-for="Input.Password"
+                                   type="password"
+                                   id="password2"
+                                   class="form-control"
+                                   placeholder="Enter your password"
+                                   required />
+                            <span class="toggle-password" onclick="togglePassword('password2')">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="error-message" id="password2-error"></span>
+                    </div>
+                    
+                    <!-- Remember me + Forgot -->
+                    <div class="remember-forgot">
+                        <div class="remember">
+                            <input asp-for="Input.RememberMe" id="remember2" />
+                            <label for="remember2">@Html.DisplayNameFor(m => m.Input.RememberMe)</label>
+                        </div>
+                        <a asp-page="./ForgotPassword" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-login">Log in</button>
+                </form>
+
+
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <!-- Social Login (Google) -->
+                <form asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="social-login">
+                    <button type="submit" class="btn-google" name="provider" value="Google">
+                        <i class="fab fa-google"></i> Sign in with Google
+                    </button>
+                </form>
+
+
+
+
+                <!-- Register Link -->
+                <div class="register-link text-center">
+                    Don't have an account?
+                    <a asp-page="/Account/Register" class="text-decoration-none">Register here</a>
+                </div>
+
+
+            </div>
+
+            <script>
+                function showDesign(designNumber) {
+                    // Hide all designs
+                    document.querySelectorAll('.login-container').forEach(container => {
+                        container.style.display = 'none';
+                    });
+
+                    // Show selected design
+                    const selected = document.querySelector('.design-' + designNumber);
+                    if (selected) selected.style.display = 'block';
+
+                    // Update active button
+                    document.querySelectorAll('.design-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    const btns = document.querySelectorAll('.design-btn');
+                    if (btns[designNumber - 1]) {
+                        btns[designNumber - 1].classList.add('active');
+                    }
+                }
+
+                function togglePassword(inputId) {
+                    const input = document.getElementById(inputId);
+                    const bgc = document.getElementById('password2');
+                    const icon = input.nextElementSibling.querySelector('i');
+
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                        bgc.style.backgroundColor = "rgba(250, 207, 197, 0.5)";
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                        bgc.style.backgroundColor = ""; // reset if needed
+                    }
+                }
+
+                // Initialize with one design visible
+                document.addEventListener('DOMContentLoaded', function () {
+                    showDesign(2);
+                });
+            </script>
+
+</body>
+</html>

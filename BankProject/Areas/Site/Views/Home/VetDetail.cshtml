@@ -1,0 +1,118 @@
+﻿@model FurShield.Data.ApplicationUser
+
+@{
+    ViewData["Title"] = "Doctor Profile";
+}
+
+<section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Veterinarians</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Doctor Profile</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-img">
+                    <img src="~/Website/Images/banner-img-1.jpg" class="img-fluid" alt="banner">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 doctor-profile">
+            <!-- Doctor Image -->
+            <div class="col-md-4">
+                <img src="~/images//bag.svg" @* @(string.IsNullOrEmpty(Model.ProfileImageUrl) ? "/images/default-doctor.png" : Model.ProfileImageUrl) *@ class="img-fluid rounded" alt="@Model.FullName" />
+            </div>
+
+            <!-- Doctor Info -->
+            <div class="col-md-8">
+                <div class="doctor-info">
+                    <h2>@Model.FullName</h2>
+                    <h5>@Model.Specialization</h5>
+                    <p>
+                        Experience: @Model.ExperienceYears years <br />
+                        Address: @Model.Address <br />
+                        Contact: @Model.PhoneNumber <br />
+                        Availability: @(Model.Avaliable)
+                    </p>
+
+                    <!-- Time Slots -->
+                    @if (Model.Avaliable == "Available")
+                    {
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item"><strong>Morning:</strong> @(Model.MorningFrom ?? "9:00") - @(Model.MorningTo ?? "11:00")</li>
+                            <li class="list-group-item"><strong>Afternoon:</strong> @(Model.AfternoonFrom ?? "1:00") - @(Model.AfternoonTo ?? "3:00")</li>
+                            <li class="list-group-item"><strong>Evening:</strong> @(Model.EveningFrom ?? "5:00") - @(Model.EveningTo ?? "7:00")</li>
+                        </ul>
+                        <a asp-controller="Appointments" asp-action="Create" asp-route-vetId="@Model.Id"
+                           class="btn btn-primary btn-appointment">
+                            <i class="fa-solid fa-calendar-check me-2"></i> Book Appointment
+                        </a>
+                    }
+                    else
+                    {
+                        <p class="text-danger">This doctor is not currently available for appointments.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .doctor-profile img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+        .doctor-profile img:hover {
+            transform: scale(1.05);
+        }
+
+    .doctor-info h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .doctor-info h5 {
+        font-size: 1.2rem;
+        color: #fa441d;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .doctor-info p {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.7;
+    }
+
+    .btn-appointment {
+        background: #fa441d;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        color: #fff;
+    }
+
+        .btn-appointment:hover {
+            background: #d93710;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(250,68,29,0.3);
+        }
+</style>

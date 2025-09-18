@@ -1,0 +1,106 @@
+@model IEnumerable<FurShield.Models.PetCareLog>
+
+@{
+    Layout = "_ShelterLayout";
+    ViewData["Title"] = "Pet Care Log";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary">Care Log - @ViewBag.Pet.Name</h1>
+        <a asp-action="AddCareLog" asp-route-petId="@ViewBag.Pet.Id" class="btn btn-primary d-flex align-items-center gap-2">
+            <i class="fas fa-plus"></i> Add Care Entry
+        </a>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">@ViewBag.Pet.Name (@ViewBag.Pet.Species - @ViewBag.Pet.Breed)</h5>
+            <p class="mb-0 text-muted">Age: @ViewBag.Pet.Age years | Health: @ViewBag.Pet.HealthStatus</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Care Type</th>
+                    <th>Description</th>
+                    <th>Caregiver</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    <tr>
+                        <td>@log.CareDate.ToString("MMM dd, yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge @(log.CareType == "Medical" ? "bg-danger" : log.CareType == "Feeding" ? "bg-success" : "bg-info")">
+                                @log.CareType
+                            </span>
+                        </td>
+                        <td>@log.Description</td>
+                        <td>@log.CaregiverName</td>
+                        <td>@log.Notes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center mt-5">
+            <i class="fas fa-clipboard-list fa-5x text-muted mb-3"></i>
+            <h3 class="text-muted">No care logs yet</h3>
+            <p>Start tracking care activities for <strong>@ViewBag.Pet.Name</strong>.</p>
+            <a asp-action="AddCareLog" asp-route-petId="@ViewBag.Pet.Id" class="btn btn-primary">Add First Entry</a>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-action="AdoptablePets" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i> Back to Pets</a>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f7f8fa;
+        color: #333;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .badge {
+        font-weight: 600;
+        padding: 0.4em 0.7em;
+        font-size: 0.85rem;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .btn-primary {
+        background-color: #fa441d;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #d93710;
+        }
+
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: #fff;
+        }
+</style>

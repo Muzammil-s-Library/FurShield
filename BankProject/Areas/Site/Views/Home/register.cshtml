@@ -1,0 +1,194 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth group" data-layout="modern" data-content-width="default" data-bs-theme="light" data-sidebar-colors="dark" data-sidebar="large" data-nav-type="default" dir="ltr" data-colors="default" data-profile-sidebar>
+
+<head>
+
+    <!-- Basic Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sign Up | Domiex - Admin Dashboard Template</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Domiex | Admin Dashboard Template">
+    <meta name="description" content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta name="keywords" content="bootstrap dashboard, admin template, responsive dashboard, analytics dashboard, e-commerce dashboard, admin dashboard template, bootstrap 5.3.6, responsive design, RTL LTR support, dark light mode, sass supported, lightweight, easy to customize, bootstrap">
+    <meta name="author" content="SRBThemes">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://srbthemes.kcubeinfotech.com/domiex-bootstrap/live/index.html">
+    <meta property="og:title" content="Domiex | Admin Dashboard Template">
+    <meta property="og:description" content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta property="og:image" content="../assets/images/home-img.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://srbthemes.kcubeinfotech.com/domiex-bootstrap/live/index.html">
+    <meta property="twitter:title" content="Domiex | Admin Dashboard Template">
+    <meta property="twitter:description" content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta property="twitter:image" content="../assets/images/home-img.png">
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="assets/images/favicon.ico">
+
+
+    <!-- Layout JS -->
+    <!-- Bootstrap CSS -->
+
+    <link href="~/Website/css/bootstrap.rtl.css" rel="stylesheet" type="text/css" disabled>
+    <!-- Icons CSS -->
+    <!-- App CSS -->
+
+    <link href="~/Website/css/app.rtl.css" rel="stylesheet" type="text/css" disabled>
+    <!-- Admin Bundle JS -->
+
+    <script type="module" src="~/Website/js/admin.bundle-DI9_jvUJ.js"></script>
+    <script type="module" src="~/Website/js/signup.init-YNYslRVd.js"></script>
+
+    <link rel="stylesheet" crossorigin href="~/Website/css/admin.css">
+</head>
+
+<body class="sidebar-hidden ">
+    <div class="auth-wrapper">
+        <div class="container min-vh-100 py-10 d-flex align-items-center">
+            <div class="w-100">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-10 col-lg-10 col-xl-10 col-xxl-4">
+                        <div class="card mb-0">
+                            <div class="p-sm-8 p-md-10 card-body">
+                                <div class="text-center mb-4">
+                                    <a href="index.html" class="logos">
+                                        <img src="assets/images/main-logo.png" loading="lazy" alt="Logo" class="h-8 logo-dark">
+                                        <img src="assets/images/logo-white.png" loading="lazy" alt="Logo White" class="h-8 logo-light">
+                                    </a>
+                                </div>
+                                <h4 class="text-gradient fw-bold text-center">Create a New Account</h4>
+                                <p class="mb-3 text-center text-muted">Already have an account? <a href="auth-signin-basic.html" class="link link-primary text-dark fw-medium">Sign In</a></p>
+                                <form action="#!">
+                                    <!-- Success Alert -->
+                                    <div class="alert alert-success alert-dismissible d-none">
+                                        <span>Success Alerts</span>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                    <!-- Error Alert -->
+                                    <div class="alert alert-danger alert-dismissible d-none">
+                                        <span>Error Alerts</span>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+
+                                    <div class="row g-4 mt-3">
+                                        <!-- Radio Buttons -->
+                                        <div class="col-12 col-md-4">
+                                            <label class="form-label d-block">Account Type</label>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="accountType" id="petOwner" value="PetOwner" required>
+                                                <label class="form-check-label" for="petOwner">Pet Owner</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="accountType" id="vetDoctor" value="VetDoctor">
+                                                <label class="form-check-label" for="vetDoctor">Vet Doctor</label>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- First Name -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="firstNameInput" class="form-label">First Name</label>
+                                            <input type="text" id="firstNameInput" placeholder="Enter your first name" class="form-control" required>
+                                        </div>
+
+                                        <!-- Last Name -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="lastNameInput" class="form-label">Last Name</label>
+                                            <input type="text" id="lastNameInput" placeholder="Enter your last name" class="form-control">
+                                        </div>
+
+                                        <!-- Username -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="usernameInput" class="form-label">Username</label>
+                                            <input type="text" id="usernameInput" placeholder="Enter your username" class="form-control" required>
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="emailInput" class="form-label">Email</label>
+                                            <input type="email" id="emailInput" placeholder="Enter your email" class="form-control" required>
+                                        </div>
+
+                                        <!-- Password -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="passwordInput" class="form-label">Password</label>
+                                            <div class="position-relative">
+                                                <input type="password" id="passwordInput" class="form-control pe-5" placeholder="Enter your password" required>
+                                                <button type="button" class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y me-2 p-0" id="togglePassword1">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Confirm Password -->
+                                        <div class="col-12 col-md-4">
+                                            <label for="confirmPasswordInput" class="form-label">Confirm Password</label>
+                                            <div class="position-relative">
+                                                <input type="password" id="confirmPasswordInput" class="form-control pe-5" placeholder="Confirm your password" required>
+                                                <button type="button" class="btn btn-sm btn-link position-absolute top-50 end-0 translate-middle-y me-2 p-0" id="togglePassword2">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Terms -->
+                                        <div class="col-12">
+                                            <div class="form-check">
+                                                <input type="checkbox" id="rememberMe" class="form-check-input" required>
+                                                <label for="rememberMe" class="form-check-label">
+                                                    By creating an account, you agree to all of our terms, conditions & policies.
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+
+                                <div class="position-relative text-center my-3">
+                                    <div class="position-absolute top-50 start-0 border-top w-100 border-dashed"></div>
+                                    <p class="bg-body-secondary text-muted p-2 position-relative d-inline-block">OR</p>
+                                </div>
+
+                                <!-- Social login buttons -->
+                                <div class="d-grid gap-2">
+                                    <a type="button" class="btn btn-outline-light text-body">
+                                        <img src="data:image/png;base64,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" loading="lazy" alt="" class="inline-block size-4 me-1">
+                                        Sign In via Google
+                                    </a>
+                                    <a type="button" class="btn btn-outline-light text-body">
+                                        <i data-lucide="facebook" class="size-4 me-1 text-primary"></i>
+                                        Sign In via Facebook
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- load your vendor scripts for all pages  -->
+
+
+</body>
+
+
+<!-- Mirrored from srbthemes.kcubeinfotech.com/domiex-bootstrap/html/auth-signup-basic.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 10 Sep 2025 16:05:44 GMT -->
+</html>

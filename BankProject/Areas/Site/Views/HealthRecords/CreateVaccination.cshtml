@@ -1,0 +1,77 @@
+﻿@model FurShield.Models.Vaccination
+
+@{
+    Layout = "_Layout2";
+}
+
+<style>
+    :root {
+        --primary-color: #d93710;
+        --secondary-color: #6c757d;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: var(--light-bg);
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--secondary-color);
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+        .btn-primary:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="card p-4">
+        <h2 class="mb-4 ">Add Vaccination</h2>
+        <form asp-action="CreateVaccination" method="post">
+            <input type="hidden" asp-for="PetId" />
+
+            <div class="mb-3">
+                <label asp-for="VaccineName" class="form-label"></label>
+                <input asp-for="VaccineName" class="form-control" placeholder="Enter vaccine name" required />
+                <span asp-validation-for="VaccineName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateGiven" class="form-label"></label>
+                <input asp-for="DateGiven" type="date" class="form-control" required />
+                <span asp-validation-for="DateGiven" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NextDueDate" class="form-label"></label>
+                <input asp-for="NextDueDate" type="date" class="form-control" />
+                <span asp-validation-for="NextDueDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="VetName" class="form-label"></label>
+                <input asp-for="VetName" class="form-control" placeholder="Enter veterinarian name" />
+                <span asp-validation-for="VetName" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Save Vaccination</button>
+        </form>
+    </div>
+</div>

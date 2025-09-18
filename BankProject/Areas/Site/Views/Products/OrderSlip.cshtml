@@ -1,0 +1,71 @@
+﻿@model List<FurShield.Models.CartItem>
+
+<!-- Banner -->
+<section class="banner" style="background-color: #fff8e5; background-image:url('@Url.Content("~/Website/Images/banner.png")')">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Order Confirmation</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Order Slip</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Order Slip -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header text-center py-4" style="background-color:#d93710; color:white;">
+                    <h3 class="mb-1">🎉 Order Placed Successfully!</h3>
+                    <small>Thank you for shopping with us</small>
+                </div>
+
+                <div class="card-body p-4">
+                    <h5 class="text-center mb-4" style="color:#d93710;">🧾 Order Receipt</h5>
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex align-items-center justify-content-between mb-3 p-3 border rounded-3">
+                            <div class="d-flex align-items-center">
+                                <img src="@item.ImageUrl" alt="@item.ProductName"
+                                     style="width:60px;height:60px;object-fit:cover;border-radius:8px;margin-right:12px;">
+                                <div>
+                                    <strong>@item.ProductName</strong><br />
+                                    <small>Qty: @item.Quantity</small>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div>@item.Price.ToString("C") x @item.Quantity</div>
+                                <div class="fw-bold" style="color:#d93710;">
+                                    @((item.Price * item.Quantity).ToString("C"))
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <hr />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Total</h5>
+                        <h4 style="color:#d93710;">@Model.Sum(x => x.Price * x.Quantity).ToString("C")</h4>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center py-3">
+                    <a asp-controller="Products" asp-action="Index"
+                       class="btn text-white px-4" style="background-color:#d93710; border-radius:6px;">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

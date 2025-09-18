@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "AdopDetail";
+}
+
+<section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Adoption</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="index.html">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Adoption</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-img">
+                    <div class="banner-img-1">
+                        <svg width="260" height="260" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-1.jpg" alt="banner">
+                    </div>
+                    <div class="banner-img-2">
+                        <svg width="320" height="320" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-2.jpg" alt="banner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2">
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4">
+</section>
+<style>
+    /* Pet Detail Section */
+    .pet-detail-section {
+        background-color: #fff8f5; /* soft background */
+    }
+
+    .pet-profile {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        align-items: center;
+    }
+
+        .pet-profile img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .pet-profile img:hover {
+                transform: scale(1.03);
+            }
+
+    /* Pet Info Styling */
+    .pet-info h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .pet-info h5 {
+        color: #fa441d;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .pet-info p {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* Info List */
+    .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 25px 0;
+    }
+
+        .info-list li {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-list i {
+            color: #fa441d;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+    /* Button */
+    .btn-adopt {
+        background-color: #fa441d;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-adopt i {
+            margin-right: 8px;
+        }
+
+        .btn-adopt:hover {
+            background-color: #d93710;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+</style>
+
+
+<!-- Pet Detail Section -->
+<section class="pet-detail-section py-5">
+    <div class="container">
+        <div class="pet-profile row g-4">
+
+            <!-- Pet Image -->
+            <div class="col-md-4">
+                <img src="https://placehold.co/400x400?text=Dog" alt="Bella">
+            </div>
+
+            <!-- Pet Info -->
+            <div class="col-md-8">
+                <div class="pet-info">
+                    <h2>Bella</h2>
+                    <h5>2 Years Old • Female • Labrador Retriever</h5>
+                    <p>
+                        Bella is a loving and playful Labrador looking for her forever home.
+                        She enjoys playing fetch, going on long walks, and is very friendly
+                        with kids and other pets. Bella is vaccinated, microchipped, and ready
+                        to bring joy to your family.
+                    </p>
+                    <ul class="info-list">
+                        <li><i class="fa-solid fa-bone"></i> Breed: Labrador Retriever</li>
+                        <li><i class="fa-solid fa-venus"></i> Gender: Female</li>
+                        <li><i class="fa-solid fa-paw"></i> Age: 2 Years</li>
+                        <li><i class="fa-solid fa-syringe"></i> Vaccinated & Microchipped</li>
+                        <li><i class="fa-solid fa-house"></i> Location: Pet Shelter, NY</li>
+                    </ul>
+                    <a href="adoption-form.html" class="btn btn-adopt">
+                        <i class="fa-solid fa-heart"></i> Adopt Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,59 @@
+﻿@model FurShield.Models.Allergy
+
+@{
+    Layout = "_Layout2";
+}
+
+<div class="container mx-auto p-6">
+    <h2 class="mb-4  fw-bold">Edit Allergy</h2>
+
+    <form asp-action="EditAllergy" method="post" class="card p-4 shadow-sm rounded-4">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="PetId" />
+
+        <div class="mb-3">
+            <label asp-for="AllergyType" class="form-label fw-semibold"></label>
+            <input asp-for="AllergyType" class="form-control" placeholder="Enter allergy type" />
+            <span asp-validation-for="AllergyType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Details" class="form-label fw-semibold"></label>
+            <textarea asp-for="Details" class="form-control" rows="3" placeholder="Allergy details"></textarea>
+            <span asp-validation-for="Details" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Severity" class="form-label fw-semibold"></label>
+            <select asp-for="Severity" class="form-select">
+                <option value="">-- Select Severity --</option>
+                <option value="Mild" selected="@(Model.Severity == "Mild")">Mild</option>
+                <option value="Moderate" selected="@(Model.Severity == "Moderate")">Moderate</option>
+                <option value="Severe" selected="@(Model.Severity == "Severe")">Severe</option>
+            </select>
+            <span asp-validation-for="Severity" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-success flex-grow-1">Update Allergy</button>
+            <a asp-action="Index" asp-route-id="@Model.PetId" class="btn btn-secondary flex-grow-1">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .card {
+        border: none;
+        background-color: #f9f9f9;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+    h2 {
+        font-weight: 600;
+    }
+</style>

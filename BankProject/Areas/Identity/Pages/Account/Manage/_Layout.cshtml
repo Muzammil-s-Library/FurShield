@@ -1,0 +1,136 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using System.Security.Claims
+
+@{
+
+    // Check roles
+    if (User.IsInRole("Veterinarian"))
+    {
+        Layout = "/Areas/Site/Views/Shared/_LayoutVet.cshtml";
+    }
+    else if (User.IsInRole("Shelter"))
+    {
+        Layout = "/Areas/Site/Views/Shared/_ShelterLayout.cshtml";
+    }
+    else if (User.IsInRole("PetOwner"))
+    {
+        Layout = "/Areas/Site/Views/Shared/_Layout2.cshtml";
+    }
+    else
+    {
+        // Default layout
+        Layout = "/Areas/Site/Views/Shared/_Layout2.cshtml";
+
+
+    }
+}
+
+<h1 class="shoaf  text-center ">Manage your account</h1>
+
+
+<div class="container mt-5 py-5 custom-margin">
+    <div class="d-flex justify-content-center align-items-center" style="min-height: 75vh;">
+        <div class="card shadow-lg rounded-3 p-5" style="max-width: auto; width: 100%;">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4 ">
+
+                    <partial name="_ManageNav" />
+
+                </div>
+                <div class="col-md-8">
+                    <div class="centered-form">
+
+                        @RenderBody()
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@RenderSection("Scripts", required: false)
+
+<style>
+    /* MAIN THEME COLORS */
+    :root {
+        --primary-red: #d93710; /* Main red */
+        --primary-dark: #b32a0d; /* Darker red for hover */
+        --light-bg: #ffffff; /* White background */
+        --text-dark: #212529; /* Dark text */
+    }
+
+    /* Header */
+    .green-header {
+        color: var(--primary-red); /* Red header */
+        font-weight: bold;
+    }
+
+    /* Custom nav styling */
+    .custom-nav .nav-item {
+        margin-bottom: 15px;
+    }
+
+    .custom-nav .nav-link {
+        background-color: var(--primary-red);
+        border-radius: 8px;
+        padding: 10px 15px;
+        transition: all 0.3s ease-in-out;
+        color: white;
+        font-weight: 500;
+    }
+
+        .custom-nav .nav-link:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-red);
+            border: 1px solid var(--primary-red);
+        }
+
+        .custom-nav .nav-link.active {
+            background-color: var(--primary-dark);
+            color: white;
+            font-weight: bold;
+            border: 2px solid var(--primary-dark);
+        }
+
+    .custom-nav .nav-item a {
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .custom-nav .nav-item:last-child {
+        border-bottom: 2px solid #eee;
+    }
+
+    .shoaf{
+        color: #d93710;
+    }
+    /* Navbar */
+    .site-navbar {
+        background-color: var(--primary-red);
+        color: white;
+        border-bottom: 2px solid var(--primary-dark);
+    }
+
+        .site-navbar a {
+            color: white;
+            font-weight: 500;
+        }
+
+            .site-navbar a:hover {
+                color: #ffe9e2; /* light red tint */
+            }
+
+    /* Card form container */
+    .card {
+        border: 1px solid #eee;
+        background-color: var(--light-bg);
+    }
+
+    /* Adjust spacing */
+    .custom-margin {
+        margin-top: 0px !important;
+    }
+</style>

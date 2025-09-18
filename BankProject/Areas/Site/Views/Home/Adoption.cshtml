@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Adoption";
+}
+
+<section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Adoption</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="index.html">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Adoption</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-img">
+                    <div class="banner-img-1">
+                        <svg width="260" height="260" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-1.jpg" alt="banner">
+                    </div>
+                    <div class="banner-img-2">
+                        <svg width="320" height="320" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-2.jpg" alt="banner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2">
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4">
+</section>
+<style>
+    /* Adoption Section Styling */
+    .adoption-section {
+        background-color: #fff8f5;
+    }
+
+    .pet-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .pet-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .pet-card img {
+            height: 240px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .pet-card .card-body {
+            padding: 20px;
+        }
+
+        .pet-card .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .pet-card .card-text {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .pet-card .btn {
+            background-color: #fa441d;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .pet-card .btn:hover {
+                background-color: #d93710;
+                transform: scale(1.05);
+            }
+
+</style>
+
+<section class="gap adoption-section py-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Pet Card 1 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card pet-card">
+                    <img src="https://placehold.co/400x300?text=Dog" class="card-img-top" alt="Bella">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Bella</h5>
+                        <p class="card-text">Age: 2 Years</p>
+                        <a asp-controller="Home" asp-action="AdopDetail" class="btn btn-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet Card 2 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card pet-card">
+                    <img src="https://placehold.co/400x300?text=Cat" class="card-img-top" alt="Max">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Max</h5>
+                        <p class="card-text">Age: 3 Months</p>
+                        <a asp-controller="Home" asp-action="AdopDetail" class="btn btn-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet Card 3 -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card pet-card">
+                    <img src="https://placehold.co/400x300?text=Rabbit" class="card-img-top" alt="Luna">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Luna</h5>
+                        <p class="card-text">Age: 1 Year</p>
+                        <a asp-controller="Home" asp-action="AdopDetail" class="btn btn-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

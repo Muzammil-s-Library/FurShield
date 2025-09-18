@@ -1,0 +1,164 @@
+﻿@*     @{ *@
+@*         ViewData["Title"] = "bookappointment"; *@
+@*     } *@
+@* <section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)"> <div class="container"> <div class="row align-items-center"> <div class="col-lg-6"> <div class="banner-text"> <h2>Book Appointment</h2> <ol class="breadcrumb"> <li class="breadcrumb-item"> <a href="index.html">Home</a> </li> <li class="breadcrumb-item active" aria-current="page">Book Appointment</li> </ol> </div> </div> <div class="col-lg-6"> <div class="banner-img"> <div class="banner-img-1"> <svg width="260" height="260" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path> </svg> <img src="~/Website/Images/banner-img-1.jpg" alt="banner"> </div> <div class="banner-img-2"> <svg width="320" height="320" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path> </svg> <img src="~/Website/Images/banner-img-2.jpg" alt="banner"> </div> </div> </div> </div> </div> <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2"> <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4"> </section> *@
+@* <style> *@
+@*     /* Appointment Section */ .appointment-section { *@
+@*         background: #f9f9f9; *@
+@*         min-height: 100vh; *@
+@*         display: flex; *@
+@*         align-items: center; *@
+@*     } *@
+@*     /* Card Style */ *@
+
+@*     .appointment-card { *@
+@*         background: #fff; *@
+@*         border: 1px solid #eee; *@
+@*         border-radius: 16px; *@
+@*         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); *@
+@*         padding: 2rem; *@
+@*         max-width: 600px; *@
+@*         margin: 0 auto; *@
+@*         transition: all 0.3s ease-in-out; *@
+@*     } *@
+
+@*         .appointment-card:hover { *@
+@*             transform: translateY(-5px); *@
+@*             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); *@
+@*         } *@
+
+@*         .appointment-card h2 { *@
+@*             font-size: 1.8rem; *@
+@*             font-weight: 700; *@
+@*             color: #fa441d; *@
+@*             margin-bottom: 1.5rem; *@
+@*             display: flex; *@
+@*             align-items: center; *@
+@*             gap: 10px; *@
+@*         } *@
+@*         /* Labels */ *@
+
+@*         .appointment-card .form-label { *@
+@*             font-weight: 600; *@
+@*             color: #333; *@
+@*             margin-bottom: 0.5rem; *@
+@*         } *@
+@*         /* Inputs */ *@
+
+@*         .appointment-card .form-control, .appointment-card .form-select, .appointment-card textarea { *@
+@*             border: 2px solid #ddd; *@
+@*             border-radius: 10px; *@
+@*             padding: 10px 14px; *@
+@*             font-size: 1rem; *@
+@*             transition: border 0.3s ease, box-shadow 0.3s ease; *@
+@*         } *@
+
+@*             .appointment-card .form-control:focus, .appointment-card .form-select:focus, .appointment-card textarea:focus { *@
+@*                 border-color: #fa441d; *@
+@*                 box-shadow: 0 0 6px rgba(250, 68, 29, 0.3); *@
+@*                 outline: none; *@
+@*             } *@
+@*     /* Submit Button */ *@
+
+@*     .btn-submit { *@
+@*         background: #fa441d; *@
+@*         color: #fff; *@
+@*         border: none; *@
+@*         padding: 12px 22px; *@
+@*         border-radius: 10px; *@
+@*         font-weight: 600; *@
+@*         font-size: 1rem; *@
+@*         transition: background 0.3s ease, transform 0.2s ease; *@
+@*         display: inline-flex; *@
+@*         align-items: center; *@
+@*         gap: 8px; *@
+@*     } *@
+
+@*         .btn-submit:hover { *@
+@*             background: #d63814; *@
+@*             transform: translateY(-2px); *@
+@*         } *@
+@* </style> *@
+@* <section class="appointment-section py-5"> <div class="container"> <div class="appointment-card"> <h2><i class="fa-solid fa-calendar-check me-2"></i> Appointment Form</h2> *@
+@*             <form asp-action="Create" method="post"> *@
+@*                 <input type="hidden" asp-for="VeterinarianId" /> *@
+
+@*                 <div asp-validation-summary="All" class="text-danger mb-3"></div> *@
+
+@*                 <!-- Pet Selection --> *@
+@*                 <div class="mb-3"> *@
+@*                     <label asp-for="PetId" class="form-label fw-bold"><i class="fa-solid fa-paw me-2"></i>Pet</label> *@
+@*                     <select asp-for="PetId" class="form-select" required> *@
+@*                         <option value="">-- Select Pet --</option> *@
+@*                         @foreach (var pet in Model.Pets) *@
+@*                         { *@
+@*                             <option value="@pet.PetId">@pet.Name (@pet.Species)</option> *@
+@*                         } *@
+@*                     </select> *@
+@*                     <span asp-validation-for="PetId" class="text-danger"></span> *@
+@*                 </div> *@
+
+@*                 <!-- Appointment Date --> *@
+@*                 <div class="mb-3"> *@
+@*                     <label asp-for="AppointmentDate" class="form-label fw-bold"><i class="fa-solid fa-calendar-day me-2"></i>Date</label> *@
+@*                     <input asp-for="AppointmentDate" type="date" class="form-control" *@
+@*                            required min="@DateTime.Now.ToString("yyyy-MM-dd")" *@
+@*                            title="Please select a valid date" /> *@
+@*                     <span asp-validation-for="AppointmentDate" class="text-danger"></span> *@
+@*                 </div> *@
+
+@*                 <!-- Time Slot --> *@
+@*                 <div class="mb-3"> *@
+@*                     <label asp-for="AppointmentTime" class="form-label fw-bold"><i class="fa-solid fa-clock me-2"></i>Time Slot</label> *@
+@*                     <select asp-for="AppointmentTime" class="form-select" required> *@
+@*                         <option value="">-- Select Time Slot --</option> *@
+@*                         @if (!string.IsNullOrEmpty(Model.Vet.MorningFrom)) *@
+@*                         { *@
+@*                             <option value="@Model.Vet.MorningFrom">Morning: @Model.Vet.MorningFrom - @Model.Vet.MorningTo</option> *@
+@*                         } *@
+@*                         @if (!string.IsNullOrEmpty(Model.Vet.AfternoonFrom)) *@
+@*                         { *@
+@*                             <option value="@Model.Vet.AfternoonFrom">Afternoon: @Model.Vet.AfternoonFrom - @Model.Vet.AfternoonTo</option> *@
+@*                         } *@
+@*                         @if (!string.IsNullOrEmpty(Model.Vet.EveningFrom)) *@
+@*                         { *@
+@*                             <option value="@Model.Vet.EveningFrom">Evening: @Model.Vet.EveningFrom - @Model.Vet.EveningTo</option> *@
+@*                         } *@
+@*                     </select> *@
+@*                     <span asp-validation-for="AppointmentTime" class="text-danger"></span> *@
+@*                 </div> *@
+
+@*                 <!-- Reason --> *@
+@*                 <div class="mb-3"> *@
+@*                     <label asp-for="Reason" class="form-label fw-bold"><i class="fa-solid fa-file-lines me-2"></i>Reason / Notes</label> *@
+@*                     <textarea asp-for="Reason" class="form-control" rows="4" *@
+@*                               placeholder="Describe the reason..." *@
+@*                               pattern="^(?=.*[A-Za-z])[A-Za-z\d\s]*$" *@
+@*                               title="Must contain at least one letter; numbers optional"></textarea> *@
+@*                     <span asp-validation-for="Reason" class="text-danger"></span> *@
+@*                 </div> *@
+
+@*                 <!-- Name Field --> *@
+@*                 <div class="mb-3"> *@
+@*                     <label class="form-label fw-bold">Your Name</label> *@
+@*                     <input type="text" name="Name" class="form-control" placeholder="Enter Your Name" required pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d\s]+$" title="Name must contain both letters and numbers, but not just numbers" /> *@
+@*                 </div> *@
+
+@*                 <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane me-2"></i> Book Appointment</button> *@
+@*             </form> *@
+
+@*             @if (Model.AlternativeSlots != null && Model.AlternativeSlots.Count > 0) *@
+@*             { *@
+@*                 <div class="alert alert-warning mt-4"> *@
+@*                     <h5 class="fw-bold">Suggested Alternative Slots:</h5> *@
+@*                     <ul> *@
+@*                         @foreach (var slot in Model.AlternativeSlots) *@
+@*                         { *@
+@*                             <li>@slot</li> *@
+@*                         } *@
+@*                     </ul> *@
+@*                 </div> *@
+@*             } *@
+@*         </div> *@
+@*     </div> *@
+@* </section> *@

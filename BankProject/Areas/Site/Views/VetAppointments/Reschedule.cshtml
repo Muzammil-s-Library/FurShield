@@ -1,0 +1,51 @@
+﻿@model FurShield.Models.Appointment
+@{
+    Layout = "_LayoutVet";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-6 col-md-8">
+
+        <!-- Card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header text-white fw-semibold" style="background-color:#001f3f;">
+                <i class="fa-solid fa-calendar-check me-2"></i>
+                Reschedule Appointment for <strong>@Model.Pet.Name</strong>
+            </div>
+
+            <div class="card-body p-4">
+                <form asp-action="Reschedule" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <!-- New Date & Time -->
+                    <div class="mb-4">
+                        <label for="newDateTime" class="form-label fw-semibold">
+                            <i class="fa-solid fa-clock me-2" style="color:#d93710;"></i> New Date & Time
+                        </label>
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="newDateTime"
+                               name="newDate"
+                               style="border:1px solid #d93710;"
+                               required />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-end">
+                        <a asp-action="Appointments"
+                           class="btn me-2"
+                           style="border:1px solid #d93710; color:#d93710; background:#fff;">
+                            <i class="fa-solid fa-xmark me-1"></i> Cancel
+                        </a>
+                        <button type="submit"
+                                class="btn text-white"
+                                style="background-color:#d93710;">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Reschedule
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

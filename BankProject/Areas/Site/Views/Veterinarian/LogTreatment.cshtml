@@ -1,0 +1,80 @@
+@model FurShield.Models.TreatmentHistory
+@{
+    Layout = "_LayoutVet";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 fw-bold text-center" style="color:#d93710;">Log Treatment for @ViewBag.Pet.Name</h2>
+
+    <div class="card shadow-lg rounded-4 mb-4 border-0">
+        <div class="card-body">
+            <h5 class="fw-bold" style="color:#d93710;">Pet Information</h5>
+            <p><strong>Name:</strong> @ViewBag.Pet.Name</p>
+            <p><strong>Species:</strong> @ViewBag.Pet.Species</p>
+            <p><strong>Breed:</strong> @ViewBag.Pet.Breed</p>
+            <p><strong>Owner:</strong> @ViewBag.Pet.User.FullName</p>
+        </div>
+    </div>
+
+    <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-body p-4">
+            <form asp-action="LogTreatment" method="post">
+                <input type="hidden" asp-for="PetId" />
+                <input type="hidden" asp-for="VeterinarianId" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="TreatmentDate" class="form-label fw-semibold"></label>
+                        <input asp-for="TreatmentDate" class="form-control rounded-3" type="datetime-local" />
+                        <span asp-validation-for="TreatmentDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TreatmentName" class="form-label fw-semibold"></label>
+                    <input asp-for="TreatmentName" class="form-control rounded-3" type="text" />
+                    <span asp-validation-for="TreatmentName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Symptoms" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Symptoms" class="form-control rounded-3" rows="3"></textarea>
+                    <span asp-validation-for="Symptoms" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Diagnosis" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Diagnosis" class="form-control rounded-3" rows="3"></textarea>
+                    <span asp-validation-for="Diagnosis" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PrescribedMedication" class="form-label fw-semibold"></label>
+                    <textarea asp-for="PrescribedMedication" class="form-control rounded-3" rows="2"></textarea>
+                    <span asp-validation-for="PrescribedMedication" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FollowUpActions" class="form-label fw-semibold"></label>
+                    <textarea asp-for="FollowUpActions" class="form-control rounded-3" rows="2"></textarea>
+                    <span asp-validation-for="FollowUpActions" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Notes" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Notes" class="form-control rounded-3" rows="3"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="submit" class="btn px-4 text-white" style="background-color:#d93710; border:none;">
+                        Log Treatment
+                    </button>
+                    <a asp-action="Appointments" class="btn btn-outline-secondary px-4">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

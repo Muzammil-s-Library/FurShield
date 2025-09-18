@@ -1,0 +1,102 @@
+@model FurShield.Models.PetCareLog
+
+@{
+    Layout = "_ShelterLayout";
+    ViewData["Title"] = "Add Care Log";
+}
+
+<h1 class="mb-4 text-theme">Add Care Entry for @ViewBag.Pet.Name</h1>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h5>@ViewBag.Pet.Name (@ViewBag.Pet.Species - @ViewBag.Pet.Breed)</h5>
+        <p class="mb-0">Age: @ViewBag.Pet.Age years | Health: @ViewBag.Pet.HealthStatus</p>
+    </div>
+</div>
+
+<form asp-action="AddCareLog" method="post" class="needs-validation" novalidate>
+    <input type="hidden" asp-for="AdoptablePetId" />
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label asp-for="CareType" class="form-label"></label>
+            <select asp-for="CareType" class="form-control" required>
+                <option value="">Select Care Type</option>
+                @foreach (var careType in ViewBag.CareTypes)
+                {
+                    <option value="@careType">@careType</option>
+                }
+            </select>
+            <span asp-validation-for="CareType" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="CareDate" class="form-label"></label>
+            <input asp-for="CareDate" type="datetime-local" class="form-control" required />
+            <span asp-validation-for="CareDate" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"
+                  placeholder="Describe the care activity..." required
+                  minlength="5" maxlength="500"
+                  pattern="^[a-zA-Z0-9\s.,'-]+$"
+                  title="Only letters, numbers, spaces, and basic punctuation are allowed."></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CaregiverName" class="form-label"></label>
+        <input asp-for="CaregiverName" class="form-control" placeholder="Name of person providing care" required
+               pattern="^[a-zA-Z\s]+$"
+               title="Only letters and spaces are allowed." />
+        <span asp-validation-for="CaregiverName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Additional notes (optional)"
+                  maxlength="250"
+                  pattern="^[a-zA-Z0-9\s.,'-]*$"
+                  title="Only letters, numbers, spaces, and basic punctuation are allowed."></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-theme">Add Care Entry</button>
+        <a asp-action="PetCareLog" asp-route-petId="@ViewBag.Pet.Id" class="btn btn-outline-theme">Cancel</a>
+    </div>
+</form>
+
+<style>
+    .btn-theme {
+        background-color: #d93710 !important;
+        border-color: #d93710 !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b52d0c !important;
+            border-color: #b52d0c !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid #d93710 !important;
+        color: #d93710 !important;
+        background-color: transparent !important;
+        border-radius: 6px;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: #d93710 !important;
+            color: #fff !important;
+        }
+
+    .text-theme {
+        color: #d93710 !important;
+    }
+</style>

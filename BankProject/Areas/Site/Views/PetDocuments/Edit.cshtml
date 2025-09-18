@@ -1,0 +1,79 @@
+﻿@model FurShield.Models.PetDocument
+@{
+    ViewBag.Title = "Edit Document";
+    Layout = "_Layout2";
+}
+
+<div class="container mt-5">
+    <h2 class="text-theme">Edit Document</h2>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <!-- Hidden fields -->
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="PetId" />
+
+        <div class="mb-3">
+            <label asp-for="DocumentName" class="form-label"></label>
+            <input asp-for="DocumentName" class="form-control" required
+                   pattern="^[a-zA-Z0-9\s]+$"
+                   title="Only letters, numbers, and spaces allowed." />
+            <span asp-validation-for="DocumentName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DocumentType" class="form-label"></label>
+            <input asp-for="DocumentType" class="form-control" required
+                   pattern="^[a-zA-Z0-9\s]+$"
+                   title="Only letters, numbers, and spaces allowed." />
+            <span asp-validation-for="DocumentType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Current File:</label>
+            <a href="@Model.DocumentUrl" target="_blank">View Current File</a>
+        </div>
+
+        <div class="mb-3">
+            <label>Upload New File (optional)</label>
+            <input type="file" name="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-theme">Save Changes</button>
+        <a asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-outline-theme">Cancel</a>
+    </form>
+</div>
+
+<style>
+    :root {
+        --theme-color: #d93710;
+    }
+
+    .text-theme {
+        color: var(--theme-color) !important;
+    }
+
+    .btn-theme {
+        background-color: var(--theme-color) !important;
+        border-color: var(--theme-color) !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b42d0d !important;
+            border-color: #b42d0d !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid var(--theme-color) !important;
+        color: var(--theme-color) !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: var(--theme-color) !important;
+            color: #fff !important;
+        }
+</style>

@@ -1,0 +1,160 @@
+﻿@model FurShield.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="banner" style="background-color: #fff8e5; background-image:url('@Url.Content("~/Website/Images/banner.png")')">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Product Details</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Product Section -->
+<section class="gap no-bottom py-5">
+    <div class="container">
+        <div class="row product-info-section g-4">
+            <!-- Product Images -->
+            <div class="col-lg-7">
+                <div class="pd-gallery text-center">
+                    <div class="pd-main-img">
+                        <img id="NZoomImg" alt="@Model.Name" src="@Model.ImageUrl"
+                             class="img-fluid rounded shadow-sm"
+                             style="max-height:400px; object-fit:contain;" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-5">
+                <div class="product-info p-4 border rounded shadow-sm">
+                    <h3 class="fw-bold mb-3">@Model.Name</h3>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="h4 fw-bold text-dark me-3">$@Model.Price</span>
+                        <span class="badge @(Model.Stock > 0 ? "bg-success" : "bg-danger") px-3 py-2">
+                            @(Model.Stock > 0 ? $"{Model.Stock} in stock" : "Out of stock")
+                        </span>
+                    </div>
+
+                    <p class="text-muted">@Model.Description</p>
+
+                    <div class="add-to-cart my-4 d-flex align-items-center">
+                        <a asp-action="AddToCart" asp-route-id="@Model.Id"
+                           class="btn text-white px-4 py-2 me-3 shadow-sm"
+                           style="background-color:#d93710;">
+                            <i class="fa fa-shopping-cart me-2"></i>Add to Cart
+                        </a>
+                        <a href="#" class="btn btn-outline-secondary rounded-circle">
+                            <i class="fa-regular fa-heart"></i>
+                        </a>
+                    </div>
+
+                    <ul class="list-unstyled mt-3">
+                        <li>
+                            <span class="fw-semibold" style="color:#d93710;">Category:</span>
+                            <a href="#" class="text-decoration-none text-dark ms-1">@Model.Category</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="row mt-5 g-4">
+            <!-- Customer Reviews -->
+            <div class="col-lg-7">
+                <div class="information mb-4">
+                    <h3 class="fw-bold">Customer Reviews</h3>
+                    <div class="boder-bar" style="width:60px; height:3px; background-color:#d93710;"></div>
+                </div>
+
+                @if (Model.Reviews != null && Model.Reviews.Any())
+                {
+                    <ul class="list-unstyled reviews">
+                        @foreach (var r in Model.Reviews.OrderByDescending(x => x.CreatedAt))
+                        {
+                            <li class="border-bottom pb-3 mb-3">
+                                <div class="mb-2">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= r.Rating)
+                                        {
+                                            <i class="fa-solid fa-star" style="color:#f7c948;"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-regular fa-star text-muted"></i>
+                                        }
+                                    }
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <h6 class="fw-semibold mb-0">@r.ReviewerName</h6>
+                                        <small class="text-muted">@r.CreatedAt.ToString("MMM d, yyyy")</small>
+                                    </div>
+                                    <p class="mb-0 text-muted">@r.Comment</p>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">No reviews yet. Be the first to leave one!</p>
+                }
+            </div>
+
+            <!-- Leave Review Form -->
+            <div class="col-lg-5">
+                <form asp-action="AddReview" method="post" class="p-4 border rounded shadow-sm bg-light">
+                    <input type="hidden" name="ProductId" value="@Model.Id" />
+
+                    <div class="information mb-3">
+                        <h3 class="fw-bold">Leave Your Review</h3>
+                        <div class="boder-bar" style="width:60px; height:3px; background-color:#d93710;"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="text" name="ReviewerName" placeholder="Complete Name"
+                               class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <select class="form-select" name="Rating" required>
+                            <option value="5">⭐⭐⭐⭐⭐</option>
+                            <option value="4">⭐⭐⭐⭐</option>
+                            <option value="3">⭐⭐⭐</option>
+                            <option value="2">⭐⭐</option>
+                            <option value="1">⭐</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea class="form-control" name="Comment" placeholder="Add Review" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn text-white px-4 py-2"
+                            style="background-color:#d93710;">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

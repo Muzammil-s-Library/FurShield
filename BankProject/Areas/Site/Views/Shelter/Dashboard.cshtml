@@ -1,0 +1,206 @@
+@{
+    Layout = "_ShelterLayout";
+    ViewData["Title"] = "Shelter Dashboard";
+}
+
+<div class="container-fluid">
+    <!-- Page Heading -->
+    <div class="gap-2 page-heading mb-4 flex-column flex-md-row d-flex justify-content-between align-items-center">
+        <div>
+            <h4 class="mb-1 text-dark">Shelter Dashboard</h4>
+            <p class="text-secondary mb-0">Manage your animal shelter operations efficiently</p>
+        </div>
+        <ul class="breadcrumb flex-shrink-0 mb-0 bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-action="Dashboard" class="text-decoration-none text-muted">Home</a></li>
+            <li class="breadcrumb-item"><a asp-action="Dashboard" class="text-decoration-none text-muted">Shelter</a></li>
+            <li class="breadcrumb-item active text-dark">Dashboard</li>
+        </ul>
+    </div>
+
+    <!-- Key Metrics Cards -->
+    <div class="row g-3 mb-4">
+        @* Pets Available *@
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100 bg-light">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 rounded-3 p-3 me-3">
+                            <i data-lucide="heart" class="size-6 text-primary"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <p class="text-muted mb-1 fs-14">Pets Available</p>
+                            <h3 class="mb-0 text-primary">@ViewBag.AvailablePets</h3>
+                            <small class="text-success">+@ViewBag.NewThisWeek this week</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Adoptions This Month *@
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100 bg-light">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success bg-opacity-10 rounded-3 p-3 me-3">
+                            <i data-lucide="user-check" class="size-6 text-success"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <p class="text-muted mb-1 fs-14">Adoptions This Month</p>
+                            <h3 class="mb-0 text-success">@ViewBag.AdoptedPets</h3>
+                            <small class="text-success">+@ViewBag.NewAdoptionsFromLastMonth from last month</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Pending Requests *@
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100 bg-light">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning bg-opacity-10 rounded-3 p-3 me-3">
+                            <i data-lucide="clock" class="size-6 text-warning"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <p class="text-muted mb-1 fs-14">Pending Requests</p>
+                            <h3 class="mb-0 text-warning">@ViewBag.PendingInterests</h3>
+                            <small class="text-warning">@ViewBag.NeedsReview need review</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- Charts & Recent Activity -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0 bg-white h-100">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <h6 class="mb-0 text-dark">Adoption Trends</h6>
+                </div>
+                <div class="card-body text-center py-5">
+                    <i data-lucide="trending-up" class="size-12 text-muted mb-3"></i>
+                    <h6 class="text-muted">Adoption Trends Chart</h6>
+                    <p class="text-muted fs-14">Visual representation of adoption patterns over time</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 bg-white h-100">
+                <div class="card-header bg-transparent border-0 pb-0">
+                    <h6 class="mb-0 text-dark">Recent Activity</h6>
+                </div>
+                <div class="card-body">
+                    <div class="vstack gap-3">
+                        @if (ViewBag.RecentInterests != null && ViewBag.RecentInterests.Count > 0)
+                        {
+                            @foreach (var interest in ViewBag.RecentInterests)
+                            {
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="bg-success bg-opacity-10 rounded-circle p-2">
+                                        <i data-lucide="heart" class="size-4 text-success"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <p class="mb-1 fs-14 text-dark">@interest.AdoptablePet.Name adopted by @interest.AdopterName</p>
+                                        <small class="text-muted">@interest.SubmittedDate.ToString("MMM dd, yyyy") - @interest.Status</small>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted">No recent activity.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-3">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 bg-white">
+                <div class="card-header bg-transparent border-0">
+                    <h6 class="mb-0 text-dark">Quick Actions</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-lg-3">
+                            <a asp-action="AddPet" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                                <i data-lucide="plus-circle" class="size-4"></i> Add New Pet
+                            </a>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <a asp-action="AdoptablePets" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                                <i data-lucide="heart" class="size-4"></i> Manage Adoptions
+                            </a>
+                        </div>
+          
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Theme Adjustments */
+    body {
+        background-color: #f7f8fa;
+        color: #333;
+    }
+
+    .card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+
+    .btn-primary {
+        background-color: #fa441d;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #d93710;
+        }
+
+    .btn-outline-primary {
+        border-color: #fa441d;
+        color: #fa441d;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #fa441d;
+            color: #fff;
+        }
+
+    .btn-outline-success {
+        border-color: #28a745;
+        color: #28a745;
+    }
+
+        .btn-outline-success:hover {
+            background-color: #28a745;
+            color: #fff;
+        }
+
+    .btn-outline-info {
+        border-color: #17a2b8;
+        color: #17a2b8;
+    }
+
+        .btn-outline-info:hover {
+            background-color: #17a2b8;
+            color: #fff;
+        }
+</style>

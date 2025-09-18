@@ -1,0 +1,111 @@
+﻿@model List<Pet>
+
+@{
+    Layout = "_Layout2";
+    ViewData["Title"] = "My Pets";
+}
+
+<style>
+    :root {
+        --theme-color: #d93710;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: var(--light-bg);
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+    .card-title {
+        color: var(--theme-color);
+        font-weight: 600;
+    }
+
+    .badge-theme {
+        background-color: var(--theme-color);
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+    }
+
+    .btn-theme {
+        background-color: var(--theme-color) !important;
+        border-color: var(--theme-color) !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b42d0d !important;
+            border-color: #b42d0d !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid var(--theme-color);
+        color: var(--theme-color);
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: var(--theme-color);
+            color: #fff;
+        }
+
+    .text-theme {
+        color: var(--theme-color) !important;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="gap-2 page-heading mb-4 flex-column flex-md-row d-flex justify-content-between align-items-center">
+        <div class="flex-grow-1">
+            <h4 class="mb-1 text-theme">My Pets</h4>
+            <p class="text-muted mb-0">View and manage your pets</p>
+        </div>
+        <a asp-controller="Pet" asp-action="Index" class="btn btn-theme d-flex align-items-center gap-2">
+            <i data-lucide="plus-circle"></i> Add Pet
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var pet in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@pet.ImageUrl" class="card-img-top" alt="@pet.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@pet.Name</h5>
+                            <p class="text-muted mb-2">@pet.Breed • @pet.Age</p>
+                            <span class="badge-theme">@pet.Species</span>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a asp-action="Index" asp-route-id="@pet.PetId" class="btn abc btn-sm ">
+                                <i data-lucide="eye"></i> View Pet Health History
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">
+                <p>No Pets Yet.</p>
+            </div>
+        }
+    </div>
+</div>

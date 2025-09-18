@@ -1,0 +1,122 @@
+﻿@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Enter OTP";
+    var otpCode = HttpContext.Session.GetString("OtpCode");
+}
+
+<div class="d-flex align-items-center justify-content-center vh-100">
+    <div class="card p-4 text-center" style="max-width: 500px; width: 100%;">
+        <h2 class="fw-bold mb-3" style="font-family: 'DynaPuff', cursive;">Enter OTP</h2>
+        <p class="text-secondary mb-4">Please check your email and enter the OTP (6-digit code) sent to you.</p>
+
+        <div class="bg-light p-3 rounded-2 mb-4 d-flex align-items-center justify-content-center">
+            <span class="text-secondary d-flex align-items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope-fill me-2" viewBox="0 0 16 16">
+                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.214C0 12.895.633 13.5 1.34 13.5h13.32c.707 0 1.34-.605 1.34-1.589V4.697l-7.213 4.204L0 4.697Z" />
+                </svg>
+                Sent to: @Model.Email
+            </span>
+        </div>
+        @* Display validation errors *@
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <form method="post" asp-page-handler="VerifyOtp" class="d-flex justify-content-center mb-4" id="otpForm">
+            <input type="hidden" name="otp" id="otpHidden" />
+            <input type="hidden" name="email" asp-for="Email" />
+            @for (int i = 0; i < 6; i++)
+            {
+                <input type="text" maxlength="1" class="form-control otp-input rounded-2 mx-1" required />
+            }
+        </form>
+
+        <button type="submit" class="btn text-white fw-bold py-2 px-5 mb-4 rounded-2"
+                style="background-color: #fa441D; border: none;"
+                onclick="submitOtp()">
+            Verify OTP
+        </button>
+
+        <p class="text-secondary mb-2">
+            Didn't receive the code? <span id="timer" class="fw-bold text-dark">11 seconds</span>
+        </p>
+        <form method="post" asp-page="/Account/ResendEmailConfirmation" class="text-center">
+            <input type="hidden" name="email" asp-for="Email" />
+            <button id="resendBtn" type="submit" class="btn btn-link text-decoration-none" style="color: #fa441D;">Resend OTP</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f0f2f5;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .card {
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .otp-input {
+        width: 3rem;
+        height: 3rem;
+        text-align: center;
+        margin: 0 0.25rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+        background-color: #f8f9fa; /* ⬅️ light dim background */
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+
+        .otp-input:focus {
+            border-color: #fa441D;
+            background-color: #fff; /* ⬅️ brighten when focused */
+            box-shadow: none;
+        }
+</style>
+<script>
+    console.log("OTP from Session: '@otpCode'");
+</script>
+
+<script>
+    function submitOtp() {
+        const otpInputs = document.querySelectorAll(".otp-input");
+        let otpValue = '';
+        otpInputs.forEach(input => otpValue += input.value);
+        document.getElementById('otpHidden').value = otpValue;
+        document.getElementById('otpForm').submit();
+    }
+</script>
+
+<script>
+    const otpInputs = document.querySelectorAll(".otp-input");
+    otpInputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+            if (input.value.length === 1 && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+        });
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && input.value === "" && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+        });
+    });
+
+    const resendBtn = document.getElementById("resendBtn");
+    const timerSpan = document.getElementById("timer");
+    let timeLeft = 11;
+    resendBtn.style.display = "none";
+
+    const countdown = setInterval(() => {
+        timerSpan.textContent = `${timeLeft} seconds`;
+        timeLeft--;
+        if (timeLeft < 0) {
+            clearInterval(countdown);
+            resendBtn.style.display = "inline-block";
+            timerSpan.textContent = "";
+        }
+    }, 1000);
+</script>

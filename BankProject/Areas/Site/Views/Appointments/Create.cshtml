@@ -1,0 +1,227 @@
+﻿@model FurShield.ViewModels.AppointmentViewModel
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+<style>
+    .abc {
+        color: white;
+        background-color: #d93710 !important;
+        border-color: #d93710 !important;
+    }
+
+    .shoa {
+        color: #d93710 !important;
+    }
+</style>
+<!-- Banner Section -->
+<section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>Book Appointment</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="@Url.Action("Index", "Home")">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Book Appointment</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-img">
+                    <div class="banner-img-1">
+                        <img src="~/Website/Images/banner-img-1.jpg" alt="banner">
+                    </div>
+                    <div class="banner-img-2">
+                        <img src="~/Website/Images/banner-img-2.jpg" alt="banner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2">
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4">
+</section>
+
+<!-- Appointment Section -->
+<section class="appointment-section py-5">
+    <div class="container">
+        <div class="appointment-card">
+            <h5 class="text-center mb-5">
+                <i class="fa-solid fa-calendar-check me-2"></i>
+                Book Appointment with <span class="shoa">@Model.Vet.FullName</span>
+            </h5>
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="VeterinarianId" />
+
+                <!-- Pet Selection -->
+                <div class="mb-3">
+                    <label asp-for="PetId" class="form-label">
+                        <i class="fa-solid fa-paw me-2"></i>Select Pet
+                    </label>
+                    <select asp-for="PetId" class="form-select" required>
+                        <option value="">-- Select Pet --</option>
+                        @foreach (var pet in Model.Pets)
+                        {
+                            <option value="@pet.PetId">@pet.Name (@pet.Species)</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Appointment Date -->
+                <div class="mb-3">
+                    <label asp-for="AppointmentDate" class="form-label">
+                        <i class="fa-solid fa-calendar-day me-2"></i>Appointment Date
+                    </label>
+                    <input asp-for="AppointmentDate" class="form-control" type="date" required />
+                </div>
+
+                <!-- Time Slot -->
+                <div class="mb-3">
+                    <label asp-for="AppointmentTime" class="form-label">
+                        <i class="fa-solid fa-clock me-2"></i>Time Slot
+                    </label>
+                    <select asp-for="AppointmentTime" class="form-select" required>
+                        <option value="" disabled selected>-- Select Time Slot --</option>
+                        @if (!string.IsNullOrEmpty(Model.Vet.MorningFrom))
+                        {
+                            <option value="@Model.Vet.MorningFrom">Morning: @Model.Vet.MorningFrom - @Model.Vet.MorningTo</option>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Vet.AfternoonFrom))
+                        {
+                            <option value="@Model.Vet.AfternoonFrom">Afternoon: @Model.Vet.AfternoonFrom - @Model.Vet.AfternoonTo</option>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Vet.EveningFrom))
+                        {
+                            <option value="@Model.Vet.EveningFrom">Evening: @Model.Vet.EveningFrom - @Model.Vet.EveningTo</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Reason -->
+                <div class="mb-3">
+                    <label asp-for="Reason" class="form-label">
+                        <i class="fa-solid fa-file-lines me-2"></i>Reason / Notes (optional)
+                    </label>
+                    <textarea asp-for="Reason" class="form-control" rows="3"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-paper-plane me-2"></i> Book Appointment
+                </button>
+            </form>
+
+            <!-- Alternative Slots -->
+            @if (Model.AlternativeSlots != null && Model.AlternativeSlots.Count > 0)
+            {
+                <div class="alert alert-warning mt-4">
+                    <h5 class="fw-bold">Suggested alternative slots:</h5>
+                    <ul>
+                        @foreach (var slot in Model.AlternativeSlots)
+                        {
+                            <li>@slot</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Appointment Section */
+    .appointment-section {
+        background: #f9f9f9;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Card */
+    .appointment-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .appointment-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Headings */
+        .appointment-card h5 {
+            font-weight: 600;
+            color: #333;
+        }
+
+            .appointment-card h5 .shoa {
+                color: #d93710 !important;
+                font-weight: 700;
+            }
+
+        /* Labels */
+        .appointment-card .form-label {
+            font-weight: 500;
+            color: #444;
+            margin-bottom: .5rem;
+        }
+
+        /* Inputs */
+        .appointment-card .form-control,
+        .appointment-card .form-select,
+        .appointment-card textarea {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s ease-in-out;
+        }
+
+            .appointment-card .form-control:focus,
+            .appointment-card .form-select:focus,
+            .appointment-card textarea:focus {
+                border-color: #d93710;
+                box-shadow: 0 0 0 0.25rem rgba(217, 55, 16, 0.25);
+            }
+
+    /* Submit Button */
+    .btn-submit {
+        display: inline-block;
+        background-color: #d93710;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .btn-submit:hover {
+            background-color: #b92e0e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(217, 55, 16, 0.3);
+        }
+
+    /* Alternative Slots */
+    .alert-warning {
+        border-radius: 12px;
+        background-color: #fff4ed;
+        border: 1px solid #ffd7cc;
+    }
+
+        .alert-warning h5 {
+            color: #d93710;
+        }
+</style>

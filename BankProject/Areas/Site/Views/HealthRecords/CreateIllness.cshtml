@@ -1,0 +1,80 @@
+﻿@model FurShield.Models.Illness
+
+@{
+    Layout = "_Layout2";
+}
+
+<style>
+    :root {
+        --primary-color: #d93710;
+        --light-bg: #f9f9f9;
+        --card-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: var(--light-bg);
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--secondary-color);
+    }
+
+    .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+        .btn-primary:hover {
+            background-color: darkred;
+            border-color: darkred;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="card p-4">
+        <h2 class="mb-4 ">Add Illness</h2>
+        <form asp-action="CreateIllness" method="post">
+            <input type="hidden" asp-for="PetId" />
+
+            <div class="mb-3">
+                <label asp-for="IllnessName" class="form-label"></label>
+                <input asp-for="IllnessName" class="form-control" placeholder="Enter illness name" required />
+                <span asp-validation-for="IllnessName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DiagnosedOn" class="form-label"></label>
+                <input asp-for="DiagnosedOn" type="date" class="form-control" required />
+                <span asp-validation-for="DiagnosedOn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Recovered">Recovered</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Additional notes"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Save Illness</button>
+        </form>
+    </div>
+</div>

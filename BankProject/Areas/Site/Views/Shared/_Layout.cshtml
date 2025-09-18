@@ -1,0 +1,464 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Pet_care</title>
+    <link rel="icon" href="~/Website/Images/heading-img.png">
+    <!-- CSS only -->
+    <link rel="stylesheet" href="~/Website/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Website/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/Website/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/Website/css/slick.css">
+    <link rel="stylesheet" href="~/Website/css/slick-theme.css">
+    <!-- fancybox -->
+    <link rel="stylesheet" href="~/Website/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="~/Website/css/fontawesome.min.css">
+    <!-- style -->
+    <link rel="stylesheet" href="~/Website/css/style.css">
+    <!-- responsive -->
+    <link rel="stylesheet" href="~/Website/css/responsive.css">
+    <!-- color -->
+    <link rel="stylesheet" href="~/Website/css/color.css">
+    <!-- jQuery -->
+    <script src="~/Website/js/jquery-3.6.0.min.js"></script>
+    <script src="~/Website/js/preloader.js"></script>
+    <link href="~/toaster/build/toastr.css" rel="stylesheet" />
+    <link href="~/toaster/build/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+</head>
+<body>
+    <!-- loader -->
+    <div class="preloader">
+        <div class="container">
+            <div class="dot dot-1"></div>
+            <div class="dot dot-2"></div>
+            <div class="dot dot-3"></div>
+        </div>
+    </div>
+    <!-- loader end -->
+    <header>
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-slid d-flex justify-content-between">
+                    <div>
+                        <div class="phone-data">
+                            <div class="phone">
+                                <i>
+                                    <!-- Email Icon -->
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 512 512" xml:space="preserve">
+                                        <path d="M0,81v350h512V81H0z M456.952,111L256,286.104L55.047,111H456.952z M30,128.967l134.031,116.789L30,379.787V128.967z
+                                        M51.213,401l135.489-135.489L256,325.896l69.298-60.384L460.787,401H51.213z M482,379.788L347.969,245.756L482,128.967V379.788z">
+                                        </path>
+                                    </svg>
+                                </i>
+                                <a href="mailto:info@aptech-education.com.pk">info@aptech-education.com.pk</a>
+                            </div>
+                            <div class="phone d-flex align-items-center">
+                                <i>
+                                    <!-- Phone Icon -->
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="m7 2.75c-.41421 0-.75.33579-.75.75v17c0 .4142.33579.75.75.75h10c.4142 0 .75-.3358.75-.75v-17c0-.41421-.3358-.75-.75-.75zm-2.25.75c0-1.24264
+                                        1.00736-2.25 2.25-2.25h10c1.2426 0 2.25 1.00736 2.25 2.25v17c0 1.2426-1.0074 2.25-2.25 2.25h-10c-1.24264 0-2.25-1.0074-2.25-2.25z">
+                                        </path>
+                                    </svg>
+                                </i>
+                                <a class="me-3" href="tel:(+92) 21-111 278 324">(+92) 21-111 278 324</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="time d-flex align-items-center">
+                       
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <li>
+                                    <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                                        <button id="logout" type="submit" class="btn btn-sm text-dark">
+                                            <i class="fas fa-sign-out-alt"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+
+                            }
+
+                            else
+                            {
+
+
+                                <div class="login">
+                                    <i class="fa-solid fa-user"></i>
+
+                                    <a id="register" asp-area="Identity" asp-page="/Account/Login">Login / Register</a>
+                                </div>
+                            }
+                            
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="container">
+            <div class="bottom-bar d-flex justify-content-between align-items-center">
+                <a asp-controller="Home" asp-action="Index">
+                    <img src="~/Website/Images/LOGO.png" style="width:176px;height:67px;" alt="logo">
+                </a>
+                <nav class="navbar">
+                    <ul class="navbar-links">
+                        <li><a asp-controller="Home" asp-action="Index"> Home</a></li>
+                        <li><a asp-controller="Home" asp-action="About">About</a></li>
+                        <li><a asp-controller="Home" asp-action="Team">Our Team</a></li>
+
+
+
+                        <li class="navbar-dropdown menu-item-children">
+                            <a href="javascript:void(0)">Shop</a>
+                            <div class="dropdown">
+
+                                <a asp-area="Site" asp-controller="Products" asp-action="Index">Products</a>
+
+                                <a asp-controller="Products" asp-action="Cart">Shop Cart</a>
+                            </div>
+                        </li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                        <li><a asp-controller="Veterinarians" asp-action="Index">Veterinarians</a></li>
+                        <li><a asp-controller="Shelter" asp-action="Browse">Adoption</a></li>
+
+                    </ul>
+                </nav>
+                @if (SignInManager.IsSignedIn(User)) 
+                {
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Admin" asp-action="Users">
+                                <i class="fas fa-cogs"></i> Admin
+                            </a>
+                        </li>
+                    }
+                }
+   
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    @if (User.IsInRole("Veterinarian"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Site" asp-controller="Veterinarian" asp-action="Dashboard">
+                                <i class="fas fa-cogs"></i> Veterinarian
+                            </a>
+                        </li >
+                    }
+                }
+     
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    @if (User.IsInRole("PetOwner"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Site" asp-controller="Dashboard" asp-action="Index">
+                        <i class="fas fa-cogs"></i> PetOwner 
+                    </a>
+                </li>
+                }}
+         
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    @if (User.IsInRole("Shelter"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Site" asp-controller="Shelter" asp-action="Dashboard">
+                                <i class="fas fa-cogs"></i> Shelter
+                            </a>
+                        </li>
+                    }}
+  
+                    
+                    
+                    
+                    <div class="menu-end d-flex align-items-center">
+                    <div class="bar-menu"><i class="fa-solid fa-bars"></i></div>
+                    <div class="header-search-button">
+                        <a href="javascript:void(0)" class="search-btn">
+                            <i class="fa fa-search"></i>
+                        </a>
+                    </div>
+                    <div class="line"></div>
+                    <a href="#"><i class="fa-regular fa-heart"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Nav -->
+        <div class="mobile-nav hmburger-menu" id="mobile-nav">
+            <div class="res-log">
+                <a asp-controller="Home" asp-action="Index">
+                    <img src="~/Website/Images/LOGO.png" alt="logo">
+          
+                </a>
+            </div>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index"> Home</a></li>
+                <li><a asp-controller="Home" asp-action="About">About</a></li>
+                <li>
+                    <a asp-controller="Home" asp-action="Team">Our Team</a>
+                    </li>
+                    <li>
+                    <a asp-area="Site" asp-controller="Products" asp-action="Index">Products</a>
+                    </li>
+                    <li>
+
+                    <a asp-controller="Products" asp-action="Cart">Shop Cart</a>
+                    </li>
+              
+                <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                <li><a asp-controller="Veterinarians" asp-action="Index">Veterinarians</a></li>
+                <li><a asp-controller="Shelter" asp-action="Browse">Adoption</a></li>
+
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <li>
+                        <a href="javascript:void(0)"
+                           onclick="document.getElementById('logoutForm').submit();">
+                          Logout
+                        </a>
+
+                        <!-- Hidden form for POST logout (required by Identity) -->
+                        <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                              method="post" style="display:none;">
+                        </form>
+                    </li>
+
+
+                }
+
+                else
+                {
+
+                    <li>
+
+
+
+                        <a  asp-area="Identity" asp-page="/Account/Login">Login / Register</a>  
+                   
+                    </li>
+                }
+
+            </ul>
+            <ul class="social-icon">
+                <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+            </ul>
+            <a href="javascript:void(0)" id="res-cross"></a>
+        </div>
+    </header>
+    @if (TempData["success"] != null)
+    {
+
+        <script src="~/Client/js/jquery-3.3.1.min.js"></script>
+        <script src="~/toaster/build/toastr.min.js"></script>
+        <script>
+
+            toastr.success('@TempData["success"]');
+        </script>
+
+
+    }
+    @if (TempData["error"] != null)
+    {
+
+        <script src="~/Client/js/jquery-3.3.1.min.js"></script>
+        <script src="~/toaster/build/toastr.min.js"></script>
+        <script>
+
+            toastr.error('@TempData["error"]');
+        </script>
+
+
+    }
+    @RenderBody()
+
+    <footer style="background-color: #fff8e5; background-image: url('@Url.Content("~/Website/Images/background.png")')">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-4 col-lg-6">
+                    <div class="logo">
+                        <a asp-controller="Home" asp-action="Index">
+                            <img src="~/Website/Images/LOGO.png" style="width:176px;height:67px;" alt="logo">
+                        </a>
+                        <p>At vero eos et accusam justo duo dolo res et ea rebum. Stet clita kasd guber gren. Aenean sollici tudin lorem qsben elit clita.</p>
+                        <div class="phone">
+                            <i>
+                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+                                <path d="M0,81v350h512V81H0z M456.952,111L256,286.104L55.047,111H456.952z M30,128.967l134.031,116.789L30,379.787V128.967z
+                               M51.213,401l135.489-135.489L256,325.896l69.298-60.384L460.787,401H51.213z M482,379.788L347.969,245.756L482,128.967V379.788z"></path>
+                            </svg>
+                            </i><a href="mallto:info@aptech-education.com.pk">info@aptech-education.com.pk</a>
+                        </div>
+                        <div class="phone d-flax align-items-center">
+                            <i>
+                                <svg version="1.1" xml:space="preserve" width="682.66669" height="682.66669" viewBox="0 0 682.66669 682.66669" xmlns="http://www.w3.org/2000/svg"><clipPath clipPathUnits="userSpaceOnUse"><path d="M 0,512 H 512 V 0 H 0 Z"></path></clipPath><g transform="matrix(1.3333333,0,0,-1.3333333,0,682.66667)"><g><g clip-path="url(#clipPath2333)"><g transform="translate(256,92)"><path d="m 0,0 c -126.964,143.662 -160,165.23 -160,240 0,88.366 71.634,160 160,160 88.365,0 160,-71.634 160,-160 C 160,165.854 130.212,147.337 0,0 Z" style="fill:none;stroke:#000;stroke-width:40;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"></path></g><g transform="translate(316,372)"><path d="m 0,0 -80,-80 -40,40" style="fill:none;stroke:#000;stroke-width:40;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"></path></g></g></g></g>
+                              </svg>
+                            </i>
+                            <p>Aptech Learning, Suite #103, 1st Floor, PECHS Block 6, Main Shahrah-e-Faisal, Karachi, Pakistan. POBOX </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6">
+                    <div class="widget-title">
+                        <h3>Quick Links</h3>
+                        <div class="boder"></div>
+                        <ul>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Dog Boarding Services</a></li>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Cat Boarding Services</a></li>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Spa and Grooming Services</a></li>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Care for Puppy</a></li>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Service at a Resort</a></li>
+                            <li><i class="fa-solid fa-angle-right"></i><a href="javascript:void(0)">Veterinary Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6">
+                    <div class="working-hours">
+                        <div class="widget-title">
+                            <h3>working hours</h3>
+                            <div class="boder"></div>
+                            <div class="working-time">
+                                <h6 class="pt-0">Monday - Saturday <span>08AM - 10PM</span></h6>
+                            
+                                <div class="call-us">
+                                    <img src="~/Website/Images/hadphon.png" alt="hadphon">
+                                    <div>
+                                        <a href="#">+021 01283492</a>
+                                        <span>Got Questions? Call us 24/7</span>
+                                    </div>
+                                </div>
+                                <ul class="social-icon">
+                                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Fure Shield - Copyright 2025. Design by SFC-Ciphers</p>
+                <a href="#"><img src="~/Website/Images/visa.jpg" alt="cad"></a>
+            </div>
+        </div>
+        <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2">
+        <img src="~/Website/Images/dabal-foot-1.png" alt="hero-shaps" class="img-3">
+        <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4">
+    </footer>
+    <!-- cart-popup -->
+    <div id="lightbox" class="lightbox clearfix">
+        <div class="white_content">
+            <a href="javascript:;" class="textright" id="close"><i class="fa-regular fa-circle-xmark"></i></a>
+            <div class="cart-popup">
+                <ul>
+
+                    <li class="d-flex align-items-center position-relative">
+
+                        <div class="p-img light-bg">
+
+                            <img src="~/Website/Images/food-1.png" alt="Product Image">
+
+                        </div>
+
+                        <div class="p-data">
+
+                            <h3 class="font-semi-bold">Brown Sandwich</h3>
+
+                            <p class="theme-clr font-semi-bold">1 x $10.50</p>
+
+                        </div>
+
+                        <a href="JavaScript:void(0)" id="crosss"></a>
+
+                    </li>
+
+                    <li class="d-flex align-items-center position-relative">
+
+                        <div class="p-img light-bg">
+
+                            <img src="~/Website/Images/food-2.png" alt="Product Image">
+
+                        </div>
+
+                        <div class="p-data">
+
+                            <h3 class="font-semi-bold">Banana Leaves</h3>
+
+                            <p class="theme-clr font-semi-bold">1 x $12.60</p>
+
+                        </div>
+
+                        <a href="JavaScript:void(0)" id="cross"></a>
+
+                    </li>
+
+                </ul>
+
+                <div class="cart-total d-flex align-items-center justify-content-between">
+
+                    <span class="font-semi-bold">Total:</span>
+
+                    <span class="font-semi-bold">$23.10</span>
+
+                </div>
+
+                <div class="cart-btns d-flex align-items-center justify-content-between">
+
+                    <a class="font-bold" href="JavaScript:void">View Cart</a>
+
+                    <a class="font-bold theme-bg-clr text-white checkout" href="JavaScript:void">Checkout</a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- cart-popup end -->
+    <div id="progress">
+        <span id="progress-value"><i class="fa-solid fa-up-long"></i></span>
+    </div>
+    <!-- progress end -->
+    <!-- Bootstrap Js -->
+    <script src="~/Website/js/slick.min.js"></script>
+    <!-- fancybox -->
+    <script src="~/Website/js/jquery.fancybox.min.js"></script>
+    <script src="~/Website/js/custom.js"></script>
+    <script src="~/Website/js/bootstrap.min.js"></script>
+    <script src="~/Website/js/owl.carousel.min.js"></script>
+
+    @* <script src="~/Website/js/jquery.min.js"></script> *@
+    @* <script src="~/Website/js/bootstrap.bundle.min.js"></script> *@
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            $('table').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

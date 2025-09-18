@@ -1,0 +1,109 @@
+@model IEnumerable<FurShield.Models.AdoptablePet>
+
+@{
+    Layout = "_ShelterLayout";
+    ViewData["Title"] = "Manage Adoptable Pets";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="text-theme">Manage Adoptable Pets</h1>
+    <a asp-action="AddPet" class="btn btn-theme">
+        <i class="fas fa-plus"></i> Add New Pet
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead class="table-theme">
+            <tr>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Breed</th>
+                <th>Age</th>
+                <th>Status</th>
+                <th>Listed Date</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var pet in Model)
+                {
+                    <tr>
+                        <td>@pet.Name</td>
+                        <td>@pet.Species</td>
+                        <td>@pet.Breed</td>
+                        <td>@pet.Age years</td>
+                        <td>
+                            @if (pet.IsAdopted)
+                            {
+                                <span class="badge bg-success">Adopted</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-theme">Available</span>
+                            }
+                        </td>
+                        <td>@pet.ListedDate.ToString("MMM dd, yyyy")</td>
+                        <td class="text-end">
+                            <a asp-action="EditPet" asp-route-id="@pet.Id" class="btn btn-sm btn-outline-theme me-1">Edit</a>
+                            <a asp-action="PetCareLog" asp-route-petId="@pet.Id" class="btn btn-sm btn-outline-info">Care Log</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No pets listed yet. Start by adding your first pet.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    :root {
+        --theme-color: #d93710;
+    }
+
+    .text-theme {
+        color: var(--theme-color) !important;
+    }
+
+    .bg-theme {
+        background-color: var(--theme-color) !important;
+        color: #fff !important;
+    }
+
+    .btn-theme {
+        background-color: var(--theme-color) !important;
+        border-color: var(--theme-color) !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b52d0c !important;
+            border-color: #b52d0c !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid var(--theme-color) !important;
+        color: var(--theme-color) !important;
+        border-radius: 6px;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: var(--theme-color) !important;
+            color: #fff !important;
+        }
+
+    .table-theme th {
+        background-color: rgba(217, 55, 16, 0.05);
+        color: var(--theme-color);
+        font-weight: 600;
+    }
+</style>

@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth group" data-layout="modern" data-content-width="default" data-bs-theme="light"
+      data-sidebar-colors="dark" data-sidebar="large" data-nav-type="default" dir="ltr" data-colors="default"
+      data-profile-sidebar>
+<head>
+
+    <!-- Basic Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Pet DashBoard</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Domiex | Admin Dashboard Template">
+    <meta name="description"
+          content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta name="keywords"
+          content="bootstrap dashboard, admin template, responsive dashboard, analytics dashboard, e-commerce dashboard, admin dashboard template, bootstrap 5.3.6, responsive design, RTL LTR support, dark light mode, sass supported, lightweight, easy to customize, bootstrap">
+    <meta name="author" content="SRBThemes">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://srbthemes.kcubeinfotech.com/domiex-bootstrap/live/index.html">
+    <meta property="og:title" content="Domiex | Admin Dashboard Template">
+    <meta property="og:description"
+          content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta property="og:image" content="~/dashboard/images/home-img.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://srbthemes.kcubeinfotech.com/domiex-bootstrap/live/index.html">
+    <meta property="twitter:title" content="Domiex | Admin Dashboard Template">
+    <meta property="twitter:description"
+          content="Get the best admin dashboard template with Bootstrap 5.3.6, multiple layouts, RTL/LTR support, dark/light mode, responsive design, and Sass support. Lightweight, easy to customize, and perfect for your next project.">
+    <meta property="twitter:image" content="~/dashboard/images/home-img.png">
+
+       <link rel="icon" href="~/Website/Images/heading-img.png">
+
+    <!-- Layout JS -->
+    <!-- Bootstrap CSS -->
+
+    <link href="~/dashboard/css/bootstrap.rtl.css" rel="stylesheet" type="text/css" disabled>
+    <!-- Icons CSS -->
+    <!-- App CSS -->
+
+    <link href="~/dashboard/css/app.rtl.css" rel="stylesheet" type="text/css" disabled>
+    <!-- Admin Bundle JS -->
+
+    <script type="module" src="~/dashboard/js/src/index.js"></script>
+    <link rel="modulepreload" crossorigin href="~/dashboard/js/adminbundle.js">
+    <link rel="modulepreload" crossorigin href="~/dashboard/js/apexcharts.esm-BofaT7g3.js">
+    <link rel="modulepreload" crossorigin href="~/dashboard/js/main-Cyta4iCA.js">
+
+    <link rel="stylesheet" crossorigin href="~/dashboard/css/admin.css">
+    <link href="~/toaster/build/toastr.css" rel="stylesheet" />
+    <link href="~/toaster/build/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <style>
+        /* Sidebar Background */
+        .main-sidebar {
+            background-color: #d93710 !important;
+        }
+
+            /* Sidebar links text */
+            .main-sidebar .nav-link {
+                color: #fff !important;
+            }
+
+                /* Sidebar links on hover */
+                .main-sidebar .nav-link:hover {
+                    background-color: rgba(255, 255, 255, 0.15) !important;
+                    color: #fff !important;
+                }
+
+                /* Active/selected menu item */
+                .main-sidebar .nav-link.active {
+                    background-color: rgba(0, 0, 0, 0.2) !important;
+                    color: #fff !important;
+                }
+
+            /* Sidebar section titles */
+            .main-sidebar .nav-menu-title {
+                color: #ffe9e2 !important;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+
+        /* Custom red button */
+        .abc {
+            color: white;
+            background-color: #d93710 !important;
+            border-color: #d93710 !important;
+        }
+
+        .def {
+            color: #d93710;
+            border-color: #d93710 !important;
+        }
+            /* Button hover */
+            .abc:hover,
+            .def:hover {
+                color: white !important;
+                background-color: #b32a0d !important; /* slightly darker red for hover */
+                border-color: #b32a0d !important;
+            }
+    </style>
+    Add this in _Layout2,LayoutVet,ShelterLayout
+</head>
+
+<body class="sidebar-hidden ">
+    <header class="main-topbar" id="main-topbar">
+        <div class="navbar-brand">
+            <div class="logos">
+                <a href="#!" aria-label="Topbar Logo">
+                    <img src="~/dashboard/images/main-logo.png" loading="lazy" height="24" alt="" class="logo-dark">
+                    <img src="~/dashboard/images/logo-white.png" loading="lazy" height="24" alt="" class="logo-light">
+                </a>
+            </div>
+            <button type="button" id="toggleSidebar" class="sidebar-toggle btn p-0" aria-label="sidebar-toggle">
+                <i data-lucide="panel-right-open" class="size-4"></i>
+            </button>
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+
+            <button type="button" id="darkModeButton" class="topbar-link topbar-mode btn" aria-label="topbar-link">
+                <i data-lucide="moon" class="size-4 dark"></i>
+                <i data-lucide="sun" class="size-4 light"></i>
+            </button>
+
+
+        </div>
+    </header>
+    <div id="main-sidebar" class="main-sidebar">
+        <div class="sidebar-wrapper">
+            <a  class="navbar-brand">
+                <div class="logo-lg">
+                    <img src="../images/logo.png" loading="lazy" alt="FurShield" height="32" class="mx-auto logo-dark">
+                </div>
+                <div class="logo-sm">
+                    <img src="./" loading="lazy" alt="FurShield" height="32" class="mx-auto logo-dark">
+
+                </div>
+            </a>
+        </div>
+
+
+        <div id="main-sidebar" class="main-sidebar">
+            <div class="sidebar-wrapper">
+                <!-- Logo -->
+                <a asp-area="Site" asp-controller="Dashboard" asp-action="Index" class="navbar-brand">
+                    <div class="logo-lg">
+                        <img src="~/images/logo1.png" style="width:176px;height:150px;" alt="logo">
+                    </div>
+                </a>
+
+                <!-- Sidebar Menu -->
+                <div class="navbar-menu px-5" id="navbar-menu-list" data-simplebar>
+                    <ul class="list-unstyled p-0 navbar-nav-menu">
+                   
+                        <!-- Section Title -->
+                        <li class="nav-menu-title">Pet Owner</li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="@Url.Action("Index", "Home", new { area = "Site" })">
+                                <i data-lucide="home"></i>
+                                <span>Website</span>
+                            </a>
+
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Site" asp-controller="Dashboard" asp-action="Index">
+                                <i data-lucide="home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                      
+                        <!-- Dashboard -->
+                     
+
+                        <!-- My Pets -->
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Site" asp-controller="Pet" asp-action="Account">
+                                <i data-lucide="paw-print"></i>
+                                <span>My Pets</span>
+                            </a>
+                        </li>
+
+                        <!-- Health Records -->
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Site" asp-controller="HealthRecords" asp-action="Accounts">
+                                <i data-lucide="notebook-text"></i>
+                                <span>Health Records</span>
+                            </a>
+                        </li>
+
+                        <!-- Appointments -->
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Site" asp-controller="PetAppointments" asp-action="Index">
+                                <i data-lucide="calendar"></i>
+                                <span>Appointments</span>
+                            </a>
+                        </li>
+
+
+
+
+
+
+
+                        <!-- Notifications -->
+
+                  
+                
+
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Identity" asp-controller="Account" asp-action="Manage">
+                                <i data-lucide="home"></i>
+                                <span>Profile</span>
+
+                            </a>
+                        </li>
+
+
+
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- End Sidebar -->
+
+
+
+
+    </div>
+
+
+
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div class="min-vh-100 position-relative">
+        <div class="page-wrapper">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- load your vendor scripts for all pages  -->
+    <script src="~/dashboard/libs/jsvectormap/jsvectormap.min.js"></script>
+    <script src="~/dashboard/libs/jsvectormap/maps/world.js"></script>
+
+    <!-- jQuery (must load before DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('table').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+﻿@model FurShield.ViewModels.PetTimelineViewModel
+@{
+    Layout = "_Layout2";
+}
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+        <h4 class="mb-0" style="color:#d93710;">Doctor Schedule & Pet Medical Records</h4>
+    </div>
+
+    <!-- Horizontal Scrollable Timeline -->
+    <div class="mb-5 position-relative">
+        <h5 class="mb-3" style="color:#d93710;">Upcoming Appointments</h5>
+
+        <!-- Scroll Buttons -->
+        <button class="btn btn-light shadow-sm position-absolute top-50 start-0 translate-middle-y"
+                onclick="scrollTimeline(-300)" style="z-index: 10;">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <button class="btn btn-light shadow-sm position-absolute top-50 end-0 translate-middle-y"
+                onclick="scrollTimeline(300)" style="z-index: 10;">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+
+        <!-- Timeline Scroll Wrapper -->
+        <div id="timelineScroll"
+             class="d-flex overflow-auto pb-3"
+             style="gap: 1rem; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;">
+
+            <style>
+                #timelineScroll::-webkit-scrollbar {
+                    display: none;
+                }
+            </style>
+
+            @foreach (var e in Model.Timeline)
+            {
+                <div class="card shadow-sm flex-shrink-0" style="min-width: 280px; scroll-snap-align: start; border-left: 3px solid #d93710;">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:50px;height:50px;background-color:#d93710;color:white;">
+                                <span class="fw-bold">@e.Date.Day</span>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">@e.Date.ToString("ddd, MMM dd yyyy")</h6>
+                                <small class="text-muted"><i class="ri-time-line"></i> 09:30AM - 10:00AM</small>
+                            </div>
+                        </div>
+                        <h6 class="fw-semibold mb-1" style="color:#d93710;">@e.Title</h6>
+                        <p class="text-muted mb-1">@e.Description</p>
+                        <span class="badge bg-info">Department: Gastroenterology</span>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <script>
+        function scrollTimeline(amount) {
+            document.getElementById("timelineScroll").scrollBy({ left: amount, behavior: "smooth" });
+        }
+    </script>
+
+    <!-- Medical Records Section -->
+    <div class="mt-4">
+
+        <!-- Vaccinations -->
+        <h5 class="mb-3" style="color:#d93710;">Vaccinations</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Vaccine</th>
+                        <th>Date</th>
+                        <th>Next Due</th>
+                        <th>Vet</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model.Pet.Vaccinations)
+                    {
+                        <tr>
+                            <td>@v.VaccineName</td>
+                            <td>@v.DateGiven.ToShortDateString()</td>
+                            <td>@v.NextDueDate?.ToShortDateString()</td>
+                            <td>@v.VetName</td>
+                            <td class="text-center">
+                                <a asp-action="EditVaccination" asp-route-id="@v.Id" class="btn btn-sm" style="background-color:#d93710;color:white;">Edit</a>
+                                <a asp-action="DeleteVaccination" asp-route-id="@v.Id" class="btn btn-sm" style="background-color:#d93710;color:white;">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <a asp-action="CreateVaccination" asp-route-petId="@Model.Pet.PetId" class="btn btn-sm mt-2" style="background-color:#d93710;color:white;">+ Add Vaccination</a>
+
+        <!-- Allergies -->
+        <h5 class="mt-4 mb-3" style="color:#d93710;">Allergies</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Type</th>
+                        <th>Details</th>
+                        <th>Severity</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Pet.Allergies)
+                    {
+                        <tr>
+                            <td>@a.AllergyType</td>
+                            <td>@a.Details</td>
+                            <td>@a.Severity</td>
+                            <td class="text-center">
+                                <a asp-action="EditAllergy" asp-route-id="@a.Id" class="btn btn-sm me-1" style="background-color:#d93710;color:white;">Edit</a>
+                                <a asp-action="DeleteAllergy" asp-route-id="@a.Id" class="btn btn-sm" style="background-color:#d93710;color:white;">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <a asp-action="CreateAllergy" asp-route-petId="@Model.Pet.PetId" class="btn btn-sm mt-2" style="background-color:#d93710;color:white;">+ Add Allergy</a>
+
+        <!-- Illnesses -->
+        <h5 class="mt-4 mb-3" style="color:#d93710;">Illnesses</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Illness</th>
+                        <th>Diagnosed</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model.Pet.Illnesses)
+                    {
+                        <tr>
+                            <td>@i.IllnessName</td>
+                            <td>@i.DiagnosedOn.ToShortDateString()</td>
+                            <td>@i.Status</td>
+                            <td>@i.Notes</td>
+                            <td class="text-center">
+                                <a asp-action="EditIllness" asp-route-id="@i.Id" class="btn btn-sm me-1" style="background-color:#d93710;color:white;">Edit</a>
+                                <a asp-action="DeleteIllness" asp-route-id="@i.Id" class="btn btn-sm" style="background-color:#d93710;color:white;">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <a asp-action="CreateIllness" asp-route-petId="@Model.Pet.PetId" class="btn btn-sm mt-2" style="background-color:#d93710;color:white;">+ Add Illness</a>
+
+        <!-- Treatment History -->
+        <h5 class="mt-4 mb-3" style="color:#d93710;">Treatment History</h5>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Treatment</th>
+                        <th>Date</th>
+                        <th>Vet</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model.TreatmentHistories)
+                    {
+                        <tr>
+                            <td>@t.TreatmentName</td>
+                            <td>@t.TreatmentDate.ToShortDateString()</td>
+                            <td>@t.Veterinarian?.UserName ?? t.VetName</td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@t.Id" class="btn btn-sm" style="background-color:#d93710;color:white;">Details</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

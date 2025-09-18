@@ -1,0 +1,524 @@
+     /** {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+           
+           
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            color: #6C63FF;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #777;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #2D2B55;
+            font-size: 36px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #777;
+            font-size: 18px;
+        }
+        
+        .design-options {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .design-btn {
+            padding: 12px 25px;
+            margin: 0 5px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .design-btn.active {
+            background: #6C63FF;
+            color: white;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            padding: 40px;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            transition: all 0.3s ease;
+        }*/
+        
+        /* Design 1: Clean & Modern */
+        
+        /* Design 2: Card-based */
+        .design-2 {
+            display: none;
+        }
+        
+        .design-2 .login-card {
+            background-color: transparent;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 5px 5px 15px rgba(26, 25, 25, 0.199);
+            border: 2.5px solid rgba(238, 231, 231, 0.788);
+        }
+        
+        .design-2 .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .design-2 .card-header h2 {
+            font-size: 28px;
+            color: #d93710;
+            margin-bottom: 10px;
+        }
+        
+        .design-2 .card-header p {
+            color:rgb(255, 128, 100);
+        }
+        
+        .design-2 .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .design-2 label {
+            display: block;
+            margin-bottom: 2px;
+            font-weight: 600;
+            color: #555;
+            font-size: 15px;
+        }
+        
+        .design-2 input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .design-2 input:focus {
+            border-color: #d93710;
+            outline: none;
+            box-shadow: 0 0 0 3px #d93710;
+        }
+        
+        .design-2 .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .design-2 .remember {
+            display: flex;
+            align-items: center;
+        }
+        
+        .design-2 .remember input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .design-2 .forgot-password {
+            color: #d93710;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .forgot-password:hover{
+            color:#f7643f ;
+        }
+        
+        .design-2 .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: #d93710;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px whitesmoke;
+        }
+        
+        .design-2 .btn-login:hover {
+            background: #f7643f;
+        }
+        
+        .design-2 .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fc5329;
+            font-size: 14px;
+        }
+        
+        .design-2 .divider::before,
+        .design-2 .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .design-2 .divider span {
+            padding: 0 10px;
+        }
+        
+        .design-2 .social-login {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .design-2 .btn-google {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background-color: rgba(250, 207, 197, 0.5);;
+            color: #555;
+            border: 2px solid #d93710;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .design-2 .btn-google:hover {
+            border-color: #d93710;
+            background-color: rgba(250, 207, 197, 0.5);;
+        }
+        
+        .design-2 .btn-google i {
+            margin-right: 8px;
+            font-size: 16px;
+            color: #DB4437;
+        }
+        
+        .design-2 .register-link {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .design-2 .register-link a {
+            color: #d93710;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .register-link a:hover{
+            color: #f7643f;
+            
+            
+        }
+
+        .error-message {
+            color: rgb(0, 77, 165);
+            font-size: 0.9em;
+            margin-top: 4px;
+            display: block;
+        }
+
+        
+        /* Design 3: Split Screen */
+        
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .design-3 .split-container {
+                flex-direction: column;
+            }
+            
+            .design-3 .split-left {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .design-1 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .design-2 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .design-3 .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .design-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .design-btn {
+                margin-bottom: 10px;
+                width: 220px;
+            }
+            
+            .login-container {
+                padding: 25px;
+                
+            }
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+        }
+
+
+        .login-container {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+  animation-delay: 0.3s;
+  background-color: transparent;
+  border: 2px solid rgba(238, 231, 231, 0.432);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover and focus */
+.btn-login {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-login:hover,
+.btn-login:focus {
+  background-color: #d93710;
+  box-shadow: 0 6px 14px #e7512c(87, 82, 211, 0.6);
+  outline: none;
+}
+
+/* Input focus with glowing border */
+.design-2 input:focus {
+  border-color: #d93710;
+  outline: none;
+  box-shadow: 0 0 8px #f75d36;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Error message fade-in */
+.error-message {
+  color: #309afd;
+  font-size: 0.9em;
+  margin-top: 4px;
+  display: block;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in;
+}
+
+.error-message.show {
+  animation-name: fadeInError;
+  opacity: 1;
+}
+
+@keyframes fadeInError {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Password toggle icon hover effect */
+.toggle-password {
+  color: #d93710;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #f5f1f0;
+}
+
+/* Smooth cursor change for toggle */
+.toggle-password {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Add subtle shadow to input fields */
+.design-2 input {
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
+}
+.design-2 input:focus {
+  box-shadow: 0 0 8px #d93710;
+}
+
+
+/* Video */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    overflow: hidden;
+    filter: blur(1.5px);    
+}
+
+
+
+/* Make the video cover the entire body */
+#background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+
+/* Input type */
+
+
+input[type="email"],input[type="password"]{
+
+background-color: rgba(250, 207, 197, 0.5);
+border-style: none;
+
+
+
+}
+
+
+        @keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+
+ body{font-family:'Roboto',sans-serif;background:transparent;padding:30px 0}
+    .registration-container{max-width:900px;margin:auto}
+    .section-title{text-align:center;font-size:1.8rem;font-weight:700;color:#d93710;margin-bottom:25px}
+    .user-type{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap;justify-content:center}
+    .user-option{flex:1 1 200px;text-align:center;padding:15px;border:2px solid #ddd9d9;border-radius:12px;background:transparent;cursor:pointer;transition:.3s;max-width:280px}
+    .user-option.selected{border-color:#d93710;background:rgba(255,123,0,.1)}
+    .user-option i{font-size:24px;margin-bottom:8px;color:#777}
+    .user-option.selected i{color:#d93710}
+    .role-form{background:transparent;border-radius:15px;box-shadow:0 10px 25px rgba(218, 209, 209, 0.623);padding:30px;margin-bottom:30px}
+    .role-form h3{color:#d93710;font-weight:700;font-size:1.5rem;margin-bottom:20px}
+    .form-section-title{font-size:1.1rem;font-weight:600;color:#d93710;margin:20px 0 10px;border-bottom:1px dashed #ccc;padding-bottom:5px}
+    .form-label{font-weight:500;color:#e4dddd;text-shadow: 4px 4px 8px black;}
+    .form-control{border-radius:12px;background:#f9f9fb;border:1px solid #ddd;padding:12px}
+    .form-control:focus{border-color:#d93710;box-shadow:0 0 10px rgba(255,123,0,.2);background:transparent}
+    .form-control.is-invalid{border-color:#ddd !important;box-shadow:none !important}
+    .btn-primary{background:linear-gradient(135deg,#d93710,#ff4313);border:none;border-radius:12px;font-weight:600;padding:12px}
+    .btn-primary:hover{background:linear-gradient(135deg,#ff4313,#d93710)}
+    .invalid-feedback{display:none;color:#dc3545;font-size:.85rem}
+    .form-control.is-invalid + .invalid-feedback{display:block}
+    .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; 
+            overflow: hidden;
+            filter: opacity(0.9)brightness(90%);    
+        }
+
+/* Make the video cover the entire body */
+    #background-video
+     {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+    
+      }
+
+          input[type="email"],
+          input[type="password"],
+          input[type="tel"],
+          input[type="number"],
+          input[type="text"],
+          input[type="time"],
+          .selecttag
+
+        {
+          background-color: rgba(250, 207, 197, 0.5);
+          border-style: none;
+        }

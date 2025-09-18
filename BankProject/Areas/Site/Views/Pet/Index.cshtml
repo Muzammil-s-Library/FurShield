@@ -1,0 +1,101 @@
+﻿@model Pet
+@{
+    Layout = "_Layout2";
+    ViewData["Title"] = "Add Pets";
+}
+
+<form asp-controller="Pet" asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="modal-body row g-3">
+
+        <!-- Pet Name -->
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control"
+                   placeholder="Enter pet name"
+                   required
+                   pattern="^[A-Za-z\s]{2,50}$"
+                   maxlength="50"
+                   title="Only letters and spaces allowed (2–50 characters)" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- Species -->
+        <div class="col-md-6">
+            <label asp-for="Species" class="form-label"></label>
+            <select asp-for="Species" class="form-select" required title="Please select a species">
+                <option value="">-- Select Species --</option>
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Bird</option>
+                <option>Rabbit</option>
+                <option>Other</option>
+            </select>
+            <span asp-validation-for="Species" class="text-danger"></span>
+        </div>
+
+        <!-- Breed -->
+        <div class="col-md-6">
+            <label asp-for="Breed" class="form-label"></label>
+            <input asp-for="Breed" class="form-control"
+                   placeholder="Enter breed"
+                   required
+                   pattern="^[A-Za-z\s]{2,30}$"
+                   maxlength="30"
+                   title="Only letters and spaces allowed (2–30 characters)" />
+            <span asp-validation-for="Breed" class="text-danger"></span>
+        </div>
+
+        <!-- Age -->
+        <div class="col-md-6">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" type="number"
+                   min="0" max="50"
+                   class="form-control"
+                   placeholder="Years"
+                   required
+                   title="Age must be between 0 and 50" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <!-- Gender -->
+        <div class="col-md-6">
+            <label asp-for="Gender" class="form-label"></label>
+            <select asp-for="Gender" class="form-select" required title="Please select gender">
+                <option value="">-- Select Gender --</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+
+        <!-- Medical History -->
+        <div class="col-md-12">
+            <label asp-for="MedicalHistory" class="form-label"></label>
+            <textarea asp-for="MedicalHistory" rows="3"
+                      placeholder="Medical History"
+                      class="form-control"
+                      maxlength="500"
+                      title="Maximum 500 characters allowed"></textarea>
+            <span asp-validation-for="MedicalHistory" class="text-danger"></span>
+        </div>
+
+        <!-- Pet Image -->
+        <div class="col-md-12">
+            <label asp-for="ImageUrl" class="form-label"></label>
+            <input asp-for="ImageUrl" type="file"
+                   class="form-control"
+                   accept="image/*"
+                   required
+                   title="Please upload a valid pet image" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Pet</button>
+    </div>
+</form>

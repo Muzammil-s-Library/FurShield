@@ -1,0 +1,242 @@
+﻿@model FurShield.ViewModels.VeterinarianViewModel
+@{
+    ViewData["Title"] = "Veterinarians";
+}
+<section class="banner" style="background-color: #fff8e5; background-image:url(~/Website/Images/banner.png)">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-text">
+                    <h2>about</h2>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="index.html">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">about</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-img">
+                    <div class="banner-img-1">
+                        <svg width="260" height="260" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-1.jpg" alt="banner">
+                    </div>
+                    <div class="banner-img-2">
+                        <svg width="320" height="320" viewBox="0 0 673 673" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.82698 416.603C-19.0352 298.701 18.5108 173.372 107.497 90.7633L110.607 96.5197C24.3117 177.199 -12.311 298.935 15.0502 413.781L9.82698 416.603ZM89.893 565.433C172.674 654.828 298.511 692.463 416.766 663.224L414.077 658.245C298.613 686.363 175.954 649.666 94.9055 562.725L89.893 565.433ZM656.842 259.141C685.039 374.21 648.825 496.492 562.625 577.656L565.413 582.817C654.501 499.935 691.9 374.187 662.536 256.065L656.842 259.141ZM581.945 107.518C499.236 18.8371 373.997 -18.4724 256.228 10.5134L259.436 16.4515C373.888 -10.991 495.248 25.1518 576.04 110.708L581.945 107.518Z" fill="#fa441d"></path>
+                        </svg>
+                        <img src="~/Website/Images/banner-img-2.jpg" alt="banner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-2">
+    <img src="~/Website/Images/hero-shaps-1.png" alt="hero-shaps" class="img-4">
+</section>
+
+<style>
+    /* Doctor Section */
+    .doctors-section {
+        background: #fff;
+        padding: 60px 0;
+    }
+
+    .doctor-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+        transition: all 0.3s ease-in-out;
+        text-align: center;
+    }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+    .doctor-img img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .doctor-card:hover .doctor-img img {
+        transform: scale(1.05);
+    }
+
+    .doctor-info {
+        padding: 20px 15px;
+    }
+
+        .doctor-info h5 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .doctor-info p {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .doctor-info .btn {
+            padding: 6px 16px;
+            font-size: 14px;
+            border-radius: 30px;
+            background: #fa441d;
+            border: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+            .doctor-info .btn:hover {
+                background: #d93612;
+            }
+
+    /* Search + Filter styling */
+    /* Search & Filter Row */
+    .search-filter-row {
+        margin-bottom: 40px;
+    }
+
+    .search-box input {
+        border-radius: 30px;
+        padding: 10px 18px;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s ease-in-out;
+        width: 100%;
+    }
+
+        .search-box input:focus {
+            border-color: #fa441d;
+            box-shadow: 0 0 0 0.2rem rgba(250, 68, 29, 0.25);
+        }
+
+    .filter-box {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+        .filter-box span {
+            font-size: 15px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .filter-box select {
+            border-radius: 30px;
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease-in-out;
+            min-width: 200px;
+        }
+
+            .filter-box select:focus {
+                border-color: #fa441d;
+                box-shadow: 0 0 0 0.2rem rgba(250, 68, 29, 0.25);
+                /* Add spacing below search & filter row */
+                .search-filter-row
+
+    {
+        margin-bottom: 60px; /* increased from 40px */
+    }
+
+    /* Ensure doctor cards have consistent vertical spacing */
+    .doctor-card {
+        margin-top: 15px;
+        margin-bottom: 30px;
+    }
+            }
+
+</style>
+<!-- Doctors Section -->
+<section class="gap doctors-section">
+    <div class="container">
+
+        <!-- Search & Filter Row -->
+        <div class="search-filter-row">
+            <div class="row align-items-center">
+                <!-- Search -->
+                <div class="col-md-6 search-box mb-2 mb-md-0">
+                    <input type="text" class="form-control" placeholder="🔍 Search by Doctor Name...">
+                </div>
+
+                <!-- Filter -->
+                <div class="col-md-6 filter-box">
+                    <span>Specialization:</span>
+                    <select class="form-select">
+                        <option value="all">All</option>
+                        <option value="dermatology">Dermatology</option>
+                        <option value="surgery">Surgery</option>
+                        <option value="dentistry">Dentistry</option>
+                        <option value="ophthalmology">Ophthalmology</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="internal-medicine">Internal Medicine</option>
+                        <option value="oncology">Oncology</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            @if (Model.Veterinarians.Any())
+            {
+                foreach (var vet in Model.Veterinarians)
+                {
+                    <div class="col-md-4 mb-3">
+                        <div class="card shadow-sm h-100">
+
+                            <!-- Veterinarian Image from DB -->
+                            <img src="@(string.IsNullOrEmpty(vet.ProfileImagePath) ? "~/images/bowl-2.png" : vet.ProfileImagePath)"
+                                 class="card-img-top" alt="@vet.FullName" />
+
+                            <div class="card-body">
+                                <h5 class="card-title">@vet.FullName</h5>
+                                <p class="card-text">
+                                    <strong>Specialization:</strong> @vet.Specialization <br />
+                                    <strong>Experience:</strong> @vet.ExperienceYears years <br />
+                                    <strong>Address:</strong> @vet.Address <br />
+                                    <strong>Availability
+                                </p>
+                            </div>
+                            <a asp-action="VetDetail" asp-route-id="@vet.Id" class="btn btn-sm btn-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No veterinarians found.</p>
+            }
+        </div>
+
+
+        </div>
+
+        <!-- Pagination -->
+        <ul class="pagination m-auto mt-4">
+            <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-arrow-left"></i></a></li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+            <li class="page-item"><a class="page-link" href="#">10</a></li>
+            <li class="page-item"><a class="page-link" href="#"><i class="fa-solid fa-arrow-right"></i></a></li>
+        </ul>
+    </div>
+</section>

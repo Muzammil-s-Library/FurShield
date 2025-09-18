@@ -1,0 +1,129 @@
+@model IEnumerable<FurShield.Models.AdoptionInterest>
+
+@{
+    Layout = "_ShelterLayout";
+    ViewData["Title"] = "Adoption Interests";
+}
+
+<h1 class="text-theme mb-4">Adoption Interests</h1>
+
+<!-- Status Filter Buttons -->
+<div class="mb-3">
+    <div class="btn-group" role="group">
+        <a asp-action="AdoptionInterests" class="btn @(string.IsNullOrEmpty(ViewBag.CurrentStatus) ? "btn-theme" : "btn-outline-theme")">All</a>
+        <a asp-action="AdoptionInterests" asp-route-status="Pending" class="btn @(ViewBag.CurrentStatus == "Pending" ? "btn-theme" : "btn-outline-theme")">Pending</a>
+        <a asp-action="AdoptionInterests" asp-route-status="Approved" class="btn @(ViewBag.CurrentStatus == "Approved" ? "btn-theme" : "btn-outline-theme")">Approved</a>
+        <a asp-action="AdoptionInterests" asp-route-status="Rejected" class="btn @(ViewBag.CurrentStatus == "Rejected" ? "btn-theme" : "btn-outline-theme")">Rejected</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table id="adoptionTable" class="table table-striped align-middle">
+        <thead class="table-theme">
+            <tr>
+                <th>Pet</th>
+                <th>Adopter</th>
+                <th>Contact</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var interest in Model)
+                {
+                    <tr>
+                        <td>@interest.AdoptablePet?.Name</td>
+                        <td>@interest.AdopterName</td>
+                        <td>
+                            @interest.AdopterEmail<br />
+                            @interest.AdopterPhone
+                        </td>
+                        <td>@interest.SubmittedDate.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            <span class="badge @(interest.Status == "Approved" ? "bg-success" : interest.Status == "Rejected" ? "bg-danger" : "bg-warning")">
+                                @interest.Status
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            @if (interest.Status == "Pending")
+                            {
+                                <a asp-action="RespondToInterest" asp-route-id="@interest.Id" class="btn btn-sm btn-theme">
+                                    Respond
+                                </a>
+                            }
+                            else
+                            {
+                                <small class="text-muted">
+                                    Responded @(interest.ResponseDate?.ToString("MMM dd") ?? "")
+                                </small>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-center text-muted">No adoption interests found.</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center mt-5">
+        <i class="fas fa-heart fa-5x text-muted mb-3"></i>
+        <h3>No adoption interests yet</h3>
+        <p>When people express interest in your pets, they'll appear here.</p>
+    </div>
+}
+
+<style>
+    :root {
+        --theme-color: #d93710;
+    }
+
+    .text-theme {
+        color: var(--theme-color) !important;
+    }
+
+    .btn-theme {
+        background-color: var(--theme-color) !important;
+        border-color: var(--theme-color) !important;
+        color: #fff !important;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+        .btn-theme:hover {
+            background-color: #b42d0d !important;
+            border-color: #b42d0d !important;
+        }
+
+    .btn-outline-theme {
+        border: 1px solid var(--theme-color) !important;
+        color: var(--theme-color) !important;
+        border-radius: 6px;
+    }
+
+        .btn-outline-theme:hover {
+            background-color: var(--theme-color) !important;
+            color: #fff !important;
+        }
+
+    .table-theme th {
+        background-color: rgba(217, 55, 16, 0.05);
+        color: var(--theme-color);
+        font-weight: 600;
+    }
+</style>
